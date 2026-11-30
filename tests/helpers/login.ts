@@ -26,6 +26,6 @@ export async function login({
 
   await page.waitForURL(`${serverURL}/admin`)
 
-  const dashboardArtifact = page.locator('span[title="Dashboard"]')
-  await expect(dashboardArtifact).toBeVisible()
+  // 登入成功後，後台首頁會列出我們的資料表
+  await expect(page.getByText('爭議點').first()).toBeVisible()
 }

@@ -1,43 +1,19 @@
-version: '3'
-
+# 本機開發用的資料庫。
+# 只要執行 `docker compose up -d`，就會在你的電腦上跑一個 PostgreSQL，
+# 帳號、密碼、資料庫名稱都和 .env.example 裡的 DATABASE_URL 對應。
 services:
-  payload:
-    image: node:22.23.5-alpine
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: factcheck
+      POSTGRES_PASSWORD: factcheck
+      POSTGRES_DB: factcheck
     ports:
-      - '3000:3000'
+      - '5432:5432'
     volumes:
-      - .:/home/node/app
-      - node_modules:/home/node/app/node_modules
-    working_dir: /home/node/app/
-    command: sh -c "corepack enable && corepack prepare pnpm@latest --activate && pnpm install && pnpm dev"
-    depends_on:
-      - mongo
-      # - postgres
-    env_file:
-      - .env
-
-  # Ensure your DATABASE_URL uses 'mongo' as the hostname ie. mongodb://mongo/my-db-name
-  mongo:
-    image: mongo:latest
-    ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
-    volumes:
-      - data:/data/db
-    logging:
-      driver: none
-
-  # Uncomment the following to use postgres
-  # postgres:
-  #   restart: always
-  #   image: postgres:latest
-  #   volumes:
-  #     - pgdata:/var/lib/postgresql/data
-  #   ports:
-  #     - "5432:5432"
+      # 資料存在 Docker volume 裡，關掉容器資料也不會不見
+      - pgdata:/var/lib/postgresql/data
 
 volumes:
-  data:
-  # pgdata:
-  node_modules:
+  pgdata:

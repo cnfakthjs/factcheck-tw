@@ -5,7 +5,7 @@ import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
 test.describe('Admin Panel', () => {
   let page: Page
 
-  test.beforeAll(async ({ browser }, testInfo) => {
+  test.beforeAll(async ({ browser }) => {
     await seedTestUser()
 
     const context = await browser.newContext()
@@ -21,21 +21,21 @@ test.describe('Admin Panel', () => {
   test('can navigate to dashboard', async () => {
     await page.goto('http://localhost:3000/admin')
     await expect(page).toHaveURL('http://localhost:3000/admin')
-    const dashboardArtifact = page.locator('span[title="Dashboard"]').first()
-    await expect(dashboardArtifact).toBeVisible()
+    // 後台首頁應該看得到我們定義的資料表，例如「爭議點」
+    await expect(page.getByText('爭議點').first()).toBeVisible()
   })
 
   test('can navigate to list view', async () => {
-    await page.goto('http://localhost:3000/admin/collections/users')
-    await expect(page).toHaveURL('http://localhost:3000/admin/collections/users')
-    const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
+    await page.goto('http://localhost:3000/admin/collections/claims')
+    await expect(page).toHaveURL('http://localhost:3000/admin/collections/claims')
+    const listViewArtifact = page.locator('h1', { hasText: '爭議點' }).first()
     await expect(listViewArtifact).toBeVisible()
   })
 
   test('can navigate to edit view', async () => {
-    await page.goto('http://localhost:3000/admin/collections/users/create')
-    await expect(page).toHaveURL(/\/admin\/collections\/users\/[a-zA-Z0-9-_]+/)
-    const editViewArtifact = page.locator('input[name="email"]')
+    await page.goto('http://localhost:3000/admin/collections/claims/create')
+    await expect(page).toHaveURL(/\/admin\/collections\/claims\/[a-zA-Z0-9-_]+/)
+    const editViewArtifact = page.locator('textarea[name="statement"]')
     await expect(editViewArtifact).toBeVisible()
   })
 })

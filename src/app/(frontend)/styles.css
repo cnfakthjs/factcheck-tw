@@ -1,164 +1,309 @@
+/*
+ * 前台樣式。
+ * :root 裡的變數（--xxx）是整個網站的顏色和尺寸設定，改這裡就能換整體風格。
+ */
 :root {
-  --font-mono: 'Roboto Mono', monospace;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #5b6370;
+  --border: #e3e3dc;
+  --accent: #1f5f8b;
+  --radius: 10px;
+
+  /* 查證結果的顏色 */
+  --true-bg: #e6f4ea;
+  --true-fg: #1e6b34;
+  --partly-bg: #fff4d6;
+  --partly-fg: #7a5600;
+  --false-bg: #fde7e7;
+  --false-fg: #9b1c1c;
+  --unproven-bg: #eceff3;
+  --unproven-fg: #3d4a5c;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  font-size: 18px;
-  line-height: 32px;
-
-  background: rgb(0, 0, 0);
-  -webkit-font-smoothing: antialiased;
-}
-
-html,
-body,
-#app {
-  height: 100%;
-}
-
 body {
-  font-family: system-ui;
-  font-size: 18px;
-  line-height: 32px;
-
   margin: 0;
-  color: rgb(1000, 1000, 1000);
-
-  @media (max-width: 1024px) {
-    font-size: 15px;
-    line-height: 24px;
-  }
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-h1 {
-  margin: 40px 0;
-  font-size: 64px;
-  line-height: 70px;
-  font-weight: bold;
-
-  @media (max-width: 1024px) {
-    margin: 24px 0;
-    font-size: 42px;
-    line-height: 42px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 38px;
-    line-height: 38px;
-  }
-
-  @media (max-width: 400px) {
-    font-size: 32px;
-    line-height: 32px;
-  }
-}
-
-p {
-  margin: 24px 0;
-
-  @media (max-width: 1024px) {
-    margin: calc(var(--base) * 0.75) 0;
-  }
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  line-height: 1.75;
+  font-size: 17px;
 }
 
 a {
-  color: currentColor;
-
-  &:focus {
-    opacity: 0.8;
-    outline: none;
-  }
-
-  &:active {
-    opacity: 0.7;
-    outline: none;
-  }
+  color: var(--accent);
 }
 
-svg {
-  vertical-align: middle;
-}
-
-.home {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  height: 100vh;
-  padding: 45px;
-  max-width: 1024px;
+.container {
+  max-width: 860px;
   margin: 0 auto;
-  overflow: hidden;
+  padding: 0 20px;
+}
 
-  @media (max-width: 400px) {
-    padding: 24px;
+main.container {
+  padding-top: 32px;
+  padding-bottom: 64px;
+  min-height: 70vh;
+}
+
+/* ── 頁首、頁尾 ── */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  gap: 20px;
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.nav a:hover {
+  color: var(--accent);
+}
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+  padding: 24px 0;
+}
+
+/* ── 通用文字 ── */
+h1 {
+  font-size: 30px;
+  line-height: 1.4;
+  margin: 8px 0 12px;
+}
+h2 {
+  font-size: 22px;
+  margin: 40px 0 12px;
+}
+h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+.lead {
+  font-size: 19px;
+  color: var(--muted);
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 14px;
+}
+.breadcrumb {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 24px 12px;
+  margin-top: 24px;
+}
+.box h2 {
+  margin-top: 16px;
+}
+
+/* ── 首頁 ── */
+.hero {
+  padding: 24px 0 8px;
+}
+.hero h1 {
+  font-size: 36px;
+}
+.hero p {
+  color: var(--muted);
+  max-width: 640px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+a.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.topic-card h2 {
+  margin: 0 0 8px;
+}
+
+/* ── 徽章與標籤 ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.verdict-true {
+  background: var(--true-bg);
+  color: var(--true-fg);
+}
+.verdict-partly-true {
+  background: var(--partly-bg);
+  color: var(--partly-fg);
+}
+.verdict-false {
+  background: var(--false-bg);
+  color: var(--false-fg);
+}
+.verdict-unproven {
+  background: var(--unproven-bg);
+  color: var(--unproven-fg);
+}
+.chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  font-size: 13px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── 議題頁 ── */
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--muted);
+}
+.claim-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.claim-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.claim-statement {
+  font-weight: 600;
+  font-size: 18px;
+  margin: 10px 0 4px;
+}
+.claim-card .muted {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ── 爭議點頁 ── */
+.claim-header h1 {
+  font-size: 26px;
+}
+.verdict-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.verdict-box p {
+  margin: 10px 0 0;
+}
+.evidence-groups {
+  display: grid;
+  gap: 16px;
+}
+.evidence-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-width: 5px;
+  border-radius: var(--radius);
+  padding: 16px 20px 4px;
+}
+.stance-supports {
+  border-left-color: var(--true-fg);
+}
+.stance-refutes {
+  border-left-color: var(--false-fg);
+}
+.stance-context {
+  border-left-color: var(--unproven-fg);
+}
+.evidence-group ul {
+  padding-left: 18px;
+  margin: 0;
+}
+.evidence {
+  margin-bottom: 14px;
+}
+.evidence p {
+  margin: 0 0 4px;
+}
+.evidence blockquote {
+  margin: 4px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+.source-line {
+  font-size: 14px;
+}
+.source-list li,
+.corrections li {
+  margin-bottom: 8px;
+}
+.plain {
+  list-style: none;
+  padding: 0;
+}
+.plain li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  h1,
+  .hero h1 {
+    font-size: 26px;
   }
-
-  .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex-grow: 1;
-
-    h1 {
-      text-align: center;
-    }
-  }
-
-  .links {
-    display: flex;
-    align-items: center;
+  .nav {
     gap: 12px;
-
-    a {
-      text-decoration: none;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .admin {
-      color: rgb(0, 0, 0);
-      background: rgb(1000, 1000, 1000);
-      border: 1px solid rgb(0, 0, 0);
-    }
-
-    .docs {
-      color: rgb(1000, 1000, 1000);
-      background: rgb(0, 0, 0);
-      border: 1px solid rgb(1000, 1000, 1000);
-    }
-  }
-
-  .footer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    @media (max-width: 1024px) {
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    .codeLink {
-      text-decoration: none;
-      padding: 0 0.5rem;
-      background: rgb(60, 60, 60);
-      border-radius: 4px;
-    }
+    font-size: 15px;
   }
 }
