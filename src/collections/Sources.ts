@@ -73,6 +73,23 @@ export const Sources: CollectionConfig = {
       },
     },
     {
+      name: 'screenshotPolicy',
+      label: '可否截圖',
+      type: 'select',
+      required: true,
+      defaultValue: 'check',
+      options: [
+        { value: 'allowed', label: '可以截圖' },
+        { value: 'check', label: '需要確認授權' },
+        { value: 'forbidden', label: '不可以截圖' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          '可以：CC BY 等開放授權、法規、判決、政府公文（著作權法第 9 條）。不可以：一般新聞媒體、付費期刊。不確定就選「需要確認」，先不要放截圖。',
+      },
+    },
+    {
       name: 'note',
       label: '備註',
       type: 'textarea',

@@ -59,247 +59,252 @@ export type SupportedTimezones =
   | 'Pacific/Guam'
   | 'Pacific/Noumea'
   | 'Pacific/Auckland'
-  | 'Pacific/Fiji';
+  | 'Pacific/Fiji'
 
 export interface Config {
   auth: {
-    users: UserAuthOperations;
-  };
-  blocks: {};
+    users: UserAuthOperations
+  }
+  blocks: {}
   collections: {
-    topics: Topic;
-    claims: Claim;
-    evidence: Evidence;
-    sources: Source;
-    corrections: Correction;
-    users: User;
-    media: Media;
-    'payload-kv': PayloadKv;
-    'payload-locked-documents': PayloadLockedDocument;
-    'payload-preferences': PayloadPreference;
-    'payload-migrations': PayloadMigration;
-  };
+    topics: Topic
+    claims: Claim
+    evidence: Evidence
+    sources: Source
+    corrections: Correction
+    users: User
+    media: Media
+    'payload-kv': PayloadKv
+    'payload-locked-documents': PayloadLockedDocument
+    'payload-preferences': PayloadPreference
+    'payload-migrations': PayloadMigration
+  }
   collectionsJoins: {
     topics: {
-      claims: 'claims';
-    };
+      claims: 'claims'
+    }
     claims: {
-      evidence: 'evidence';
-    };
-  };
+      evidence: 'evidence'
+    }
+  }
   collectionsSelect: {
-    topics: TopicsSelect<false> | TopicsSelect<true>;
-    claims: ClaimsSelect<false> | ClaimsSelect<true>;
-    evidence: EvidenceSelect<false> | EvidenceSelect<true>;
-    sources: SourcesSelect<false> | SourcesSelect<true>;
-    corrections: CorrectionsSelect<false> | CorrectionsSelect<true>;
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
-    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
-    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
-    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
-  };
+    topics: TopicsSelect<false> | TopicsSelect<true>
+    claims: ClaimsSelect<false> | ClaimsSelect<true>
+    evidence: EvidenceSelect<false> | EvidenceSelect<true>
+    sources: SourcesSelect<false> | SourcesSelect<true>
+    corrections: CorrectionsSelect<false> | CorrectionsSelect<true>
+    users: UsersSelect<false> | UsersSelect<true>
+    media: MediaSelect<false> | MediaSelect<true>
+    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
+    'payload-locked-documents':
+      PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>
+  }
   db: {
-    defaultIDType: number;
-  };
-  fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
-  locale: null;
+    defaultIDType: number
+  }
+  fallbackLocale: null
+  globals: {}
+  globalsSelect: {}
+  locale: null
   widgets: {
-    collections: CollectionsWidget;
-  };
-  user: User;
+    collections: CollectionsWidget
+  }
+  user: User
   jobs: {
-    tasks: unknown;
-    workflows: unknown;
-  };
+    tasks: unknown
+    workflows: unknown
+  }
 }
 export interface UserAuthOperations {
   forgotPassword: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   login: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   registerFirstUser: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   unlock: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "topics".
  */
 export interface Topic {
-  id: number;
-  title: string;
+  id: number
+  title: string
   /**
    * 例如 nuclear-power，會變成 /topics/nuclear-power
    */
-  slug: string;
+  slug: string
   /**
    * 顯示在首頁的議題卡片上。
    */
-  summary: string;
+  summary: string
   /**
    * 用自己的話說明這個議題的來龍去脈。空一行代表換段落。
    */
-  background?: string | null;
-  status: 'draft' | 'published';
+  background?: string | null
+  status: 'draft' | 'published'
   /**
    * 數字小的排前面。
    */
-  order?: number | null;
+  order?: number | null
   claims?: {
-    docs?: (number | Claim)[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
-  };
-  updatedAt: string;
-  createdAt: string;
+    docs?: (number | Claim)[]
+    hasNextPage?: boolean
+    totalDocs?: number
+  }
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "claims".
  */
 export interface Claim {
-  id: number;
+  id: number
   /**
    * 用一句話寫出被查證的說法，盡量貼近它原本的講法。
    */
-  statement: string;
+  statement: string
   /**
    * 例如 referendum-2025-74-percent
    */
-  slug: string;
-  topic: number | Topic;
-  raisedBy: ('kmt' | 'dpp' | 'tpp' | 'government' | 'civil' | 'online' | 'other')[];
+  slug: string
+  topic: number | Topic
+  raisedBy: ('kmt' | 'dpp' | 'tpp' | 'government' | 'civil' | 'online' | 'other')[]
   /**
    * 例如：公投理由書、某立委記者會、網路流傳圖卡。
    */
-  raisedByNote?: string | null;
-  verdict: 'true' | 'partly-true' | 'false' | 'unproven';
+  raisedByNote?: string | null
+  verdict: 'true' | 'partly-true' | 'false' | 'unproven'
   /**
    * 兩三句話說明為什麼是這個結果。讀者常常只看這段，要寫清楚。
    */
-  verdictSummary: string;
+  verdictSummary: string
   /**
    * 補充背景、雙方的論點、這次查證的限制。空一行代表換段落。
    */
-  context?: string | null;
+  context?: string | null
   /**
    * 修改「已發布」爭議點的查證結果時必填，會公開在更正紀錄中。
    */
-  changeNote?: string | null;
-  status: 'draft' | 'published';
+  changeNote?: string | null
+  status: 'draft' | 'published'
   /**
    * 事情可能會變，標示這次查證是什麼時候做的。
    */
-  reviewedAt?: string | null;
+  reviewedAt?: string | null
   evidence?: {
-    docs?: (number | Evidence)[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
-  };
-  updatedAt: string;
-  createdAt: string;
+    docs?: (number | Evidence)[]
+    hasNextPage?: boolean
+    totalDocs?: number
+  }
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "evidence".
  */
 export interface Evidence {
-  id: number;
-  claim: number | Claim;
-  source: number | Source;
-  stance: 'supports' | 'refutes' | 'context';
+  id: number
+  claim: number | Claim
+  source: number | Source
+  stance: 'supports' | 'refutes' | 'context'
   /**
    * 用自己的話整理這份來源說了什麼。不要整段複製原文，避免著作權問題。
    */
-  summary: string;
+  summary: string
   /**
    * 只有在原文措辭很重要時才引用。中文最多 60 字；外文最多 25 個英文字，避免著作權問題。
    */
-  quote?: string | null;
-  quoteLanguage?: ('zh' | 'en' | 'ja' | 'ko' | 'other') | null;
+  quote?: string | null
+  quoteLanguage?: ('zh' | 'en' | 'ja' | 'ko' | 'other') | null
   /**
    * 外文引文請附上我們的翻譯，讀者可以對照原文檢查翻得對不對。
    */
-  quoteTranslation?: string | null;
+  quoteTranslation?: string | null
   /**
    * 說明這段資料為什麼能支持或反駁這個說法、要怎麼讀（例如圖表的單位、數字的計算方式、條文的意思）。
    */
-  explanation?: string | null;
+  explanation?: string | null
   /**
    * 只上傳授權允許轉載的圖片，例如 CC BY 授權的 Our World in Data 圖表、政府開放資料、判決書或法規。一般新聞網站的截圖可能侵權，請改用文字摘要。
    */
-  screenshot?: (number | null) | Media;
+  screenshot?: (number | null) | Media
   /**
    * 例如：Our World in Data，CC BY 4.0。
    */
-  screenshotCredit?: string | null;
+  screenshotCredit?: string | null
   /**
    * 例如：第 3 頁、第 2 段、表 1。方便讀者自己去核對。
    */
-  locator?: string | null;
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  locator?: string | null
+  order?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "sources".
  */
 export interface Source {
-  id: number;
-  title: string;
+  id: number
+  title: string
   /**
    * 例如：中選會、公視新聞、監察院。
    */
-  publisher: string;
-  type: 'government' | 'court' | 'law' | 'academic' | 'financial' | 'statement' | 'news' | 'other';
-  url: string;
-  publishedAt?: string | null;
+  publisher: string
+  type: 'government' | 'court' | 'law' | 'academic' | 'financial' | 'statement' | 'news' | 'other'
+  url: string
+  publishedAt?: string | null
   /**
    * 網頁內容可能會被修改，記下你是哪天看的。
    */
-  accessedAt?: string | null;
+  accessedAt?: string | null
+  /**
+   * 可以：CC BY 等開放授權、法規、判決、政府公文（著作權法第 9 條）。不可以：一般新聞媒體、付費期刊。不確定就選「需要確認」，先不要放截圖。
+   */
+  screenshotPolicy: 'allowed' | 'check' | 'forbidden'
   /**
    * 例如：這家媒體的立場、這份資料的限制。
    */
-  note?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  note?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
-  id: number;
+  id: number
   /**
    * 描述圖片內容，給看不到圖的讀者（例如使用螢幕閱讀器的人）。
    */
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
+  alt: string
+  updatedAt: string
+  createdAt: string
+  url?: string | null
+  thumbnailURL?: string | null
+  filename?: string | null
+  mimeType?: string | null
+  filesize?: number | null
+  width?: number | null
+  height?: number | null
+  focalX?: number | null
+  focalY?: number | null
 }
 /**
  * 修改已發布爭議點的查證結果時，系統會自動建立紀錄，無法手動編輯。
@@ -308,307 +313,308 @@ export interface Media {
  * via the `definition` "corrections".
  */
 export interface Correction {
-  id: number;
-  claim: number | Claim;
-  previousVerdict?: ('true' | 'partly-true' | 'false' | 'unproven') | null;
-  newVerdict: 'true' | 'partly-true' | 'false' | 'unproven';
-  note: string;
-  editor?: (number | null) | User;
-  updatedAt: string;
-  createdAt: string;
+  id: number
+  claim: number | Claim
+  previousVerdict?: ('true' | 'partly-true' | 'false' | 'unproven') | null
+  newVerdict: 'true' | 'partly-true' | 'false' | 'unproven'
+  note: string
+  editor?: (number | null) | User
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: number;
-  name: string;
-  role: 'admin' | 'editor';
+  id: number
+  name: string
+  role: 'admin' | 'editor'
   /**
    * 公開說明你的政治傾向或可能的利益衝突，會顯示在「查核方法」頁。主動揭露比假裝中立更有公信力。
    */
-  disclosure?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
+  disclosure?: string | null
+  updatedAt: string
+  createdAt: string
+  email: string
+  resetPasswordToken?: string | null
+  resetPasswordExpiration?: string | null
+  salt?: string | null
+  hash?: string | null
+  resetPasswordRequestedAt?: string | null
+  loginAttempts?: number | null
+  lockUntil?: string | null
   sessions?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        id: string
+        createdAt?: string | null
+        expiresAt: string
       }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
+    | null
+  password?: string | null
+  collection: 'users'
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: number;
-  key: string;
+  id: number
+  key: string
   data:
     | {
-        [k: string]: unknown;
+        [k: string]: unknown
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null;
+    | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: number;
+  id: number
   document?:
     | ({
-        relationTo: 'topics';
-        value: number | Topic;
+        relationTo: 'topics'
+        value: number | Topic
       } | null)
     | ({
-        relationTo: 'claims';
-        value: number | Claim;
+        relationTo: 'claims'
+        value: number | Claim
       } | null)
     | ({
-        relationTo: 'evidence';
-        value: number | Evidence;
+        relationTo: 'evidence'
+        value: number | Evidence
       } | null)
     | ({
-        relationTo: 'sources';
-        value: number | Source;
+        relationTo: 'sources'
+        value: number | Source
       } | null)
     | ({
-        relationTo: 'corrections';
-        value: number | Correction;
+        relationTo: 'corrections'
+        value: number | Correction
       } | null)
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'users'
+        value: number | User
       } | null)
     | ({
-        relationTo: 'media';
-        value: number | Media;
-      } | null);
-  globalSlug?: string | null;
+        relationTo: 'media'
+        value: number | Media
+      } | null)
+  globalSlug?: string | null
   user: {
-    relationTo: 'users';
-    value: number | User;
-  };
-  updatedAt: string;
-  createdAt: string;
+    relationTo: 'users'
+    value: number | User
+  }
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: number;
+  id: number
   user: {
-    relationTo: 'users';
-    value: number | User;
-  };
-  key?: string | null;
+    relationTo: 'users'
+    value: number | User
+  }
+  key?: string | null
   value?:
     | {
-        [k: string]: unknown;
+        [k: string]: unknown
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null;
-  updatedAt: string;
-  createdAt: string;
+    | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: number;
-  name?: string | null;
-  batch?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  id: number
+  name?: string | null
+  batch?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "topics_select".
  */
 export interface TopicsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  summary?: T;
-  background?: T;
-  status?: T;
-  order?: T;
-  claims?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  title?: T
+  slug?: T
+  summary?: T
+  background?: T
+  status?: T
+  order?: T
+  claims?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "claims_select".
  */
 export interface ClaimsSelect<T extends boolean = true> {
-  statement?: T;
-  slug?: T;
-  topic?: T;
-  raisedBy?: T;
-  raisedByNote?: T;
-  verdict?: T;
-  verdictSummary?: T;
-  context?: T;
-  changeNote?: T;
-  status?: T;
-  reviewedAt?: T;
-  evidence?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  statement?: T
+  slug?: T
+  topic?: T
+  raisedBy?: T
+  raisedByNote?: T
+  verdict?: T
+  verdictSummary?: T
+  context?: T
+  changeNote?: T
+  status?: T
+  reviewedAt?: T
+  evidence?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "evidence_select".
  */
 export interface EvidenceSelect<T extends boolean = true> {
-  claim?: T;
-  source?: T;
-  stance?: T;
-  summary?: T;
-  quote?: T;
-  quoteLanguage?: T;
-  quoteTranslation?: T;
-  explanation?: T;
-  screenshot?: T;
-  screenshotCredit?: T;
-  locator?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  claim?: T
+  source?: T
+  stance?: T
+  summary?: T
+  quote?: T
+  quoteLanguage?: T
+  quoteTranslation?: T
+  explanation?: T
+  screenshot?: T
+  screenshotCredit?: T
+  locator?: T
+  order?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "sources_select".
  */
 export interface SourcesSelect<T extends boolean = true> {
-  title?: T;
-  publisher?: T;
-  type?: T;
-  url?: T;
-  publishedAt?: T;
-  accessedAt?: T;
-  note?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  title?: T
+  publisher?: T
+  type?: T
+  url?: T
+  publishedAt?: T
+  accessedAt?: T
+  screenshotPolicy?: T
+  note?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "corrections_select".
  */
 export interface CorrectionsSelect<T extends boolean = true> {
-  claim?: T;
-  previousVerdict?: T;
-  newVerdict?: T;
-  note?: T;
-  editor?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  claim?: T
+  previousVerdict?: T
+  newVerdict?: T
+  note?: T
+  editor?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  role?: T;
-  disclosure?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
+  name?: T
+  role?: T
+  disclosure?: T
+  updatedAt?: T
+  createdAt?: T
+  email?: T
+  resetPasswordToken?: T
+  resetPasswordExpiration?: T
+  salt?: T
+  hash?: T
+  resetPasswordRequestedAt?: T
+  loginAttempts?: T
+  lockUntil?: T
   sessions?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
+        id?: T
+        createdAt?: T
+        expiresAt?: T
+      }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
+  alt?: T
+  updatedAt?: T
+  createdAt?: T
+  url?: T
+  thumbnailURL?: T
+  filename?: T
+  mimeType?: T
+  filesize?: T
+  width?: T
+  height?: T
+  focalX?: T
+  focalY?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
-  key?: T;
-  data?: T;
+  key?: T
+  data?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents_select".
  */
 export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
-  document?: T;
-  globalSlug?: T;
-  user?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  document?: T
+  globalSlug?: T
+  user?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences_select".
  */
 export interface PayloadPreferencesSelect<T extends boolean = true> {
-  user?: T;
-  key?: T;
-  value?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  user?: T
+  key?: T
+  value?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations_select".
  */
 export interface PayloadMigrationsSelect<T extends boolean = true> {
-  name?: T;
-  batch?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  name?: T
+  batch?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -616,18 +622,17 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface CollectionsWidget {
   data?: {
-    [k: string]: unknown;
-  };
-  width: 'full';
+    [k: string]: unknown
+  }
+  width: 'full'
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
-  [k: string]: unknown;
+  [k: string]: unknown
 }
-
 
 declare module 'payload' {
   export interface GeneratedTypes extends Config {}

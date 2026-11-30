@@ -1,3 +1,5 @@
+// @vitest-environment node
+// ↑ 這是資料庫測試，不需要模擬瀏覽器（jsdom），用 node 環境處理檔案上傳才正常
 /**
  * 整合測試：直接對資料庫跑，確認「更正紀錄」的規則真的有效。
  * 執行：npm run test:int（需要資料庫在跑）
@@ -88,5 +90,46 @@ describe('爭議點的更正紀錄', () => {
       overrideAccess: false, // 模擬「沒有登入的訪客」
     })
     expect(res.totalDocs).toBe(0)
+  })
+
+  it('來源標記為「不可以截圖」時，證據不能上傳截圖', async () => {
+    const source = await payload.create({
+      collection: 'sources',
+      data: {
+        title: '測試新聞',
+        publisher: '測試媒體',
+        type: 'news',
+        url: 'https://example.com/news',
+        screenshotPolicy: 'forbidden',
+      },
+    })
+    const sharp = (await import('sharp')).default
+    const buf = await sharp({
+      create: { width: 200, height: 100, channels: 3, background: '#dddddd' },
+    })
+      .png()
+      .toBuffer()
+    const media = await payload.create({
+      collection: 'media',
+      data: { alt: '測試' },
+      file: { data: buf, mimetype: 'image/png', name: `t-${Date.now()}.png`, size: buf.length },
+    })
+
+    await expect(
+      payload.create({
+        collection: 'evidence',
+        data: {
+          claim: claimId,
+          source: source.id,
+          stance: 'context',
+          summary: '測試',
+          screenshot: media.id,
+          screenshotCredit: '測試',
+        },
+      }),
+    ).rejects.toThrow()
+
+    await payload.delete({ collection: 'media', id: media.id })
+    await payload.delete({ collection: 'sources', id: source.id })
   })
 })

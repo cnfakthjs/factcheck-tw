@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, PayloadRequest } from 'payload'
 
 import { anyone, loggedIn } from '../access'
 import { STANCES, toOptions } from '../lib/labels'
@@ -118,6 +118,29 @@ export const Evidence: CollectionConfig = {
       label: '截圖（選填）',
       type: 'upload',
       relationTo: 'media',
+      // 非同步驗證：去查這筆證據的來源，只有標記「可以截圖」的來源才允許上傳
+      validate: async (
+        value: unknown,
+        {
+          siblingData,
+          req,
+        }: { siblingData: { source?: number | { id: number } }; req: PayloadRequest },
+      ) => {
+        if (!value) return true
+        const sourceId =
+          typeof siblingData?.source === 'object' ? siblingData.source?.id : siblingData?.source
+        if (!sourceId) return '請先選擇來源，再上傳截圖'
+        const source = await req.payload.findByID({
+          collection: 'sources',
+          id: sourceId,
+          depth: 0,
+          req,
+        })
+        if (source.screenshotPolicy === 'allowed') return true
+        return source.screenshotPolicy === 'forbidden'
+          ? '這個來源被標記為「不可以截圖」，請改用文字摘要'
+          : '這個來源的截圖授權還沒確認，請先到「來源」把「可否截圖」確認為「可以」'
+      },
       admin: {
         description:
           '只上傳授權允許轉載的圖片，例如 CC BY 授權的 Our World in Data 圖表、政府開放資料、判決書或法規。一般新聞網站的截圖可能侵權，請改用文字摘要。',
