@@ -277,9 +277,37 @@ a.card:hover {
   margin: 0 0 4px;
 }
 .evidence blockquote {
-  margin: 4px 0;
+  margin: 6px 0;
   padding-left: 12px;
   border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+.evidence blockquote p {
+  margin: 0;
+}
+.quote-translation {
+  font-size: 15px;
+}
+.explanation {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 6px 0;
+  font-size: 15px;
+}
+.explanation p {
+  margin: 4px 0 0;
+}
+.screenshot {
+  margin: 8px 0;
+}
+.screenshot img {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.screenshot figcaption {
+  font-size: 13px;
   color: var(--muted);
 }
 .source-line {

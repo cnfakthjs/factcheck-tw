@@ -226,9 +226,26 @@ export interface Evidence {
    */
   summary: string;
   /**
-   * 只有在原文措辭很重要時才引用，最多 60 字。
+   * 只有在原文措辭很重要時才引用。中文最多 60 字；外文最多 25 個英文字，避免著作權問題。
    */
   quote?: string | null;
+  quoteLanguage?: ('zh' | 'en' | 'ja' | 'ko' | 'other') | null;
+  /**
+   * 外文引文請附上我們的翻譯，讀者可以對照原文檢查翻得對不對。
+   */
+  quoteTranslation?: string | null;
+  /**
+   * 說明這段資料為什麼能支持或反駁這個說法、要怎麼讀（例如圖表的單位、數字的計算方式、條文的意思）。
+   */
+  explanation?: string | null;
+  /**
+   * 只上傳授權允許轉載的圖片，例如 CC BY 授權的 Our World in Data 圖表、政府開放資料、判決書或法規。一般新聞網站的截圖可能侵權，請改用文字摘要。
+   */
+  screenshot?: (number | null) | Media;
+  /**
+   * 例如：Our World in Data，CC BY 4.0。
+   */
+  screenshotCredit?: string | null;
   /**
    * 例如：第 3 頁、第 2 段、表 1。方便讀者自己去核對。
    */
@@ -261,6 +278,28 @@ export interface Source {
   note?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * 描述圖片內容，給看不到圖的讀者（例如使用螢幕閱讀器的人）。
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * 修改已發布爭議點的查證結果時，系統會自動建立紀錄，無法手動編輯。
@@ -309,25 +348,6 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -468,6 +488,11 @@ export interface EvidenceSelect<T extends boolean = true> {
   stance?: T;
   summary?: T;
   quote?: T;
+  quoteLanguage?: T;
+  quoteTranslation?: T;
+  explanation?: T;
+  screenshot?: T;
+  screenshotCredit?: T;
   locator?: T;
   order?: T;
   updatedAt?: T;

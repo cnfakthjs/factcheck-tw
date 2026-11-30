@@ -9,7 +9,7 @@ import React from 'react'
 import { Paragraphs, PartyChips, VerdictBadge, formatDate } from '@/components/ui'
 import { getClaimBySlug, getCorrectionsForClaim, getEvidenceForClaim } from '@/lib/data'
 import { SOURCE_TYPES, STANCES, VERDICTS, labelOf } from '@/lib/labels'
-import type { Evidence, Source, Topic } from '@/payload-types'
+import type { Evidence, Media, Source, Topic } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,10 +31,38 @@ function populated<T extends object>(value: T | number | null | undefined): T | 
 
 function EvidenceItem({ item }: { item: Evidence }) {
   const source = populated<Source>(item.source)
+  const screenshot = populated<Media>(item.screenshot)
+  const isForeign = item.quoteLanguage && item.quoteLanguage !== 'zh'
   return (
     <li className="evidence">
       <p>{item.summary}</p>
-      {item.quote && <blockquote>「{item.quote}」</blockquote>}
+
+      {item.quote && (
+        // lang 屬性告訴瀏覽器這段是什麼語言，字型和朗讀都會比較正確
+        <blockquote lang={isForeign ? item.quoteLanguage! : 'zh-Hant'}>
+          <p className="quote-original">「{item.quote}」</p>
+          {isForeign && item.quoteTranslation && (
+            <p className="quote-translation">中譯：{item.quoteTranslation}</p>
+          )}
+        </blockquote>
+      )}
+
+      {screenshot?.url && (
+        <figure className="screenshot">
+          {/* 圖片放在自己的伺服器上，用一般 img 標籤即可 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={screenshot.url} alt={screenshot.alt} loading="lazy" />
+          {item.screenshotCredit && <figcaption>圖片來源：{item.screenshotCredit}</figcaption>}
+        </figure>
+      )}
+
+      {item.explanation && (
+        <div className="explanation">
+          <strong>怎麼讀這份資料：</strong>
+          <Paragraphs text={item.explanation} />
+        </div>
+      )}
+
       {source && (
         <p className="source-line">
           <span className="chip">{labelOf(SOURCE_TYPES, source.type)}</span>{' '}

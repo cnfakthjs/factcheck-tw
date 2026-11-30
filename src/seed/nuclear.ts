@@ -34,6 +34,9 @@ export type SeedClaim = {
     stance: 'supports' | 'refutes' | 'context'
     summary: string
     quote?: string
+    quoteLanguage?: 'zh' | 'en' | 'ja' | 'ko' | 'other'
+    quoteTranslation?: string
+    explanation?: string
     locator?: string
   }>
 }
@@ -48,7 +51,7 @@ export const nuclearTopic = {
 
 2026 年 8 月，國民黨團再提出「廢除非核家園」公投（全國性公投第 22 案），主文是「你是否支持政府使用『核電』振興經濟，以廢除『非核家園』的能源政策？」，並與 11 月 28 日的九合一選舉合併投票，最後通過。
 
-這次公投也引發不少批評：環保團體認為主文模糊、「振興經濟」和核電的關聯沒有說明，理由書也有不正確的陳述；國民黨則認為公投就是讓支持核電的民意成為明確訊號。「公投該不該綁大選」「題目好不好」屬於價值判斷，我們不給判定，但下面會查證雙方說法中可以被檢驗的部分。
+這次公投也引發不少批評：環保團體認為主文模糊、「振興經濟」和核電的關聯沒有說明，理由書也有不正確的陳述；也有人認為理由書中「全面授權立法院」的文字是在替立法院擴權；國民黨則認為公投就是讓支持核電的民意成為明確訊號。「公投該不該綁大選」「題目好不好」屬於價值判斷，我們不給判定，但下面會查證雙方說法中可以被檢驗的部分。
 
 同時，經濟部在 2025 年底評估核二、核三具再運轉可行性，台電已向核安會提出核三再運轉計畫，正在審查中。`,
 }
@@ -134,6 +137,61 @@ export const nuclearSources: Record<string, SeedSource> = {
     type: 'news',
     url: 'https://udn.com/news/story/6656/9721815',
     note: '內容為台灣環境保護聯盟（反核團體）的聲明，屬於一方立場。',
+  },
+
+  'cec-2026-gazette': {
+    title: '中央選舉委員會公告：全國性公民投票案第 22 案主文及理由書',
+    publisher: '中央選舉委員會（行政院公報）',
+    type: 'government',
+    url: 'https://gazette.nat.gov.tw/egFront/eguploadpubWrapper?file=%2FEG_FileManager%2Feguploadpub%2Feg032161%2Fch02%2Ftype3%2Fgov15%2Fnum3%2FEg.htm&metaid=167991',
+    publishedAt: '2026-08-28',
+    note: '一手資料：公告全文含主文與理由書。',
+  },
+  'law-referendum-act': {
+    title: '公民投票法（全文）',
+    publisher: '全國法規資料（臺北市法規查詢系統轉載）',
+    type: 'law',
+    url: 'https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL027937',
+    note: '2017 年修法後條號有變動：舊法第 16 條（立法院提案）現為第 15 條，舊法第 31 條（公投通過效果）現為第 30 條。',
+  },
+  'judicial-645': {
+    title: '司法院釋字第 645 號解釋（解釋文及理由書）',
+    publisher: '司法院（臺北市法規查詢系統轉載）',
+    type: 'court',
+    url: 'https://laws.gov.taipei/law/Judge/CourtContent/D,645',
+    publishedAt: '2008-07-11',
+    note: '解釋當時引用的是舊法條號（第 16 條、第 31 條）。',
+  },
+  'life-2026-explainer': {
+    title: '11 月 28 日公投投什麼？第 22 案問核電政策，通過看兩道門檻',
+    publisher: 'life.tw',
+    type: 'news',
+    url: 'https://life.tw/article/11%E6%9C%8828%E6%97%A5%E5%85%AC%E6%8A%95%E6%8A%95%E4%BB%80%E9%BA%BC-%E7%AC%AC22%E6%A1%88%E5%95%8F%E6%A0%B8%E9%9B%BB%E6%94%BF%E7%AD%96-%E9%80%9A%E9%81%8E%E7%9C%8B%E5%85%A9%E9%81%93%E9%96%80%E6%AA%BB-3238306',
+  },
+  'yam-2026-oppose-mandate': {
+    title: '公投第 22 案、反對「全面授權立法院」、守護憲政體制與權力分立',
+    publisher: '蕃薯藤 yam 新聞（投書）',
+    type: 'other',
+    url: 'https://n.yam.com/Article/20261127137039',
+    publishedAt: '2026-11-27',
+    note: '反方投書，屬於一方立場。',
+  },
+  'yahoo-2026-kmt-presser': {
+    title: '徹底終結非核家園！國民黨呼籲全民明天核電公投案投下同意票',
+    publisher: 'Yahoo 新聞',
+    type: 'news',
+    url: 'https://tw.news.yahoo.com/%E5%BE%B9%E5%BA%95%E7%B5%82%E7%B5%90%E9%9D%9E%E6%A0%B8%E5%AE%B6%E5%9C%92-%E5%9C%8B%E6%B0%91%E9%BB%A8%E5%91%BC%E7%B1%B2%E5%85%A8%E6%B0%91%E6%98%8E%E5%A4%A9%E6%A0%B8%E9%9B%BB%E5%85%AC%E6%8A%95%E6%A1%88%E6%8A%95%E4%B8%8B%E5%90%8C%E6%84%8F%E7%A5%A8-052238619.html',
+    publishedAt: '2026-11-27',
+    note: '報導國民黨記者會內容，屬於一方立場。',
+  },
+
+  'owid-safest-energy': {
+    title: 'What are the safest and cleanest sources of energy?',
+    publisher: 'Our World in Data（作者 Hannah Ritchie）',
+    type: 'academic',
+    url: 'https://ourworldindata.org/safest-sources-of-energy',
+    publishedAt: '2020-02-10',
+    note: '英文資料。整理自 Markandya & Wilkinson（2007，The Lancet）、Sovacool et al.（2016）、UNSCEAR 等研究；2022 年 7 月更新，碳排數據 2024 年 3 月更新。內容採 CC BY 4.0 授權，圖表可註明出處後轉載。',
   },
 
   // ── 歐盟分類標準 ──
@@ -316,6 +374,77 @@ export const nuclearClaims: SeedClaim[] = [
     ],
   },
   {
+    slug: 'referendum-2026-legislature-power-grab',
+    statement:
+      '公投第 22 案理由書寫了「全面授權立法院督促相關行政機關」，公投通過就等於讓立法院擴權、架空行政權。',
+    raisedBy: ['online', 'civil'],
+    raisedByNote: '公投前反方投書與網路說法',
+    verdict: 'false',
+    verdictSummary:
+      '理由書裡確實有這句話。但選民圈選的是主文，不是理由書；重大政策公投通過的法律效果由公民投票法第 30 條規定，是要求總統或權責機關做必要處置，並沒有新增立法院權限的機制。立法院的職權來自憲法，公投也無法讓它超出憲法範圍。',
+    context: `這個爭議點可以拆成三個問題來看。
+
+一、理由書真的有這句話嗎？有。中選會公告的第 22 案理由書寫著要「全面授權立法院督促相關行政機關，落實核能推動政策與完備相關法制」。所以「理由書有寫」這部分是事實，反方沒有捏造。
+
+二、公投通過後，法律上會發生什麼事？要看公民投票法，而不是理由書。依公民投票法第 15 條，立法院可以就「重大政策」附上主文和理由書，交由中選會辦理公投；理由書的作用是說明提案的原因。公投通過後的效果寫在第 30 條：如果是重大政策，由總統或權責機關為實現公投內容採取必要處置。同條後段還規定，經公投創制或複決的重大政策，行政機關在兩年內不得變更。換句話說，第 30 條拘束的對象是「總統或權責機關」，也就是負責這項政策的行政部門；條文中提到立法院的部分，是要求它在立法原則創制案中「完成審議」的義務，沒有任何一款規定公投可以增加立法院的職權。而且選票上印的是主文，不是理由書，選民表決的是「是否支持使用核電、廢除非核家園政策」這個方向。
+
+三、立法院提重大政策公投，本身會不會違反權力分立？這個問題大法官在 2008 年的釋字第 645 號解釋處理過。當時有人主張立法院提公投會侵犯行政權，大法官認為：立法院本來就有議決國家重要事項、參與重大政策形成的權限（憲法第 62、63 條），讓立法院把重大政策爭議交給人民直接決定，不違反代議民主，也符合主權在民；在立法院權限範圍內、且不違反權力分立的前提下，與憲法沒有牴觸，難以直接認定會侵犯行政權或造成兩權失衡。（注意：釋字 645 引用的是舊法條號，當時的第 16 條、第 31 條就是現在的第 15 條、第 30 條。）
+
+反過來說，釋字 645 也劃了界線：立法院提公投必須在它的憲法權限內進行。這代表即使理由書寫得再強烈，一句理由也不可能讓立法院取得憲法沒有給它的權力。
+
+那反方的擔心完全沒道理嗎？也不是。公投通過後，立法院多數黨可以宣稱「有民意背書」，在質詢、審預算、修法時更強勢地要求行政機關推動核電，這是政治上的影響力變化，可以討論；但它是透過立法院本來就有的監督權（質詢、預算、立法）來做，不是法律上新增的權力。「政治壓力變大」和「法律上擴權」是兩件不同的事。`,
+    evidence: [
+      {
+        source: 'cec-2026-gazette',
+        stance: 'context',
+        summary:
+          '中選會公告的第 22 案理由書中，確實寫有要全面授權立法院督促相關行政機關、落實核能推動政策與完備相關法制的文字。',
+        quote: '全面授權立法院督促相關行政機關',
+        locator: '理由書',
+      },
+      {
+        source: 'law-referendum-act',
+        stance: 'refutes',
+        summary:
+          '第 15 條規定立法院可就重大政策附具主文與理由書，經院會通過後交中選會辦理公投；第 30 條規定重大政策公投通過後，由總統或權責機關為實現公投內容做必要處置，且行政機關兩年內不得變更該政策。兩條都沒有讓公投結果增加立法院職權的規定。',
+        locator: '第 15 條、第 30 條',
+        explanation: `第 30 條第 1 項把公投分成四種，各有不同效果：法律複決 → 原法律失效；立法原則創制 → 行政院三個月內研擬法案、立法院下一會期完成審議；重大政策 → 總統或權責機關做必要處置；憲法修正 → 立法院咨請總統公布。
+
+第 22 案被中選會認定為「重大政策」，所以適用的是第 3 款。這一款要求動作的是「總統或權責機關」，不是立法院。整條法律裡，也找不到「理由書內容具有法律效力」的規定。`,
+      },
+      {
+        source: 'judicial-645',
+        stance: 'refutes',
+        summary:
+          '大法官認為，立法院就重大政策爭議交付公投、由人民直接決定，在立法院憲法權限內且不違反權力分立的前提下並不違憲，難以直接認定會侵犯行政權或導致行政、立法兩權失衡。',
+        quote: '尚難逕論公民投票法第十六條第一項之規定侵犯行政權',
+        locator: '解釋文第一點、解釋理由書',
+        explanation: `這號解釋處理的正是「立法院提重大政策公投，會不會侵犯行政權」。大法官的答案分兩半：可以提，因為立法院本來就有參與重大政策的權限；但必須在憲法給它的權限內、且不違反權力分立。
+
+所以這號解釋同時說明了兩件事：立法院提第 22 案本身合憲；以及就算理由書寫「全面授權」，立法院也不能因此取得超出憲法的權力。解釋裡的第 16 條、第 31 條是 2017 年修法前的舊條號。`,
+      },
+      {
+        source: 'life-2026-explainer',
+        stance: 'refutes',
+        summary:
+          '這句話出現在公報第 6 頁的提案理由書，公報第 12 頁的票樣顯示選民圈選的是主文；報導指出這句提案理由不會因公投通過而新增立法院權限。',
+        locator: '公報第 6 頁、第 12 頁',
+      },
+      {
+        source: 'yam-2026-oppose-mandate',
+        stance: 'supports',
+        summary:
+          '反方投書認為理由書第四點的「全面授權立法院」是讓國會從監督者變成凌駕行政的角色，會破壞權力分立，呼籲投下不同意。',
+      },
+      {
+        source: 'yahoo-2026-kmt-presser',
+        stance: 'refutes',
+        summary:
+          '國民黨記者會上，正方代表表示這句話是指立法院監督行政機關落實政策、完善法制，屬於立法院本來的工作，沒有擴權問題。',
+      },
+    ],
+  },
+  {
     slug: 'eu-classifies-nuclear-as-green',
     statement: '歐盟已經把核能列為綠能。',
     raisedBy: ['kmt'],
@@ -327,7 +456,7 @@ export const nuclearClaims: SeedClaim[] = [
 
 核能和天然氣在 2022 年的補充授權法案中被加入，類別是「過渡性活動」：還不算完全永續，但排放低於產業平均，可以幫助轉型。被納入的核能活動必須符合安全、廢料處置等條件。
 
-我們沒有找到公投理由書全文，這裡對理由書內容的描述是根據環保團體的引述，這是本次查證的限制。`,
+理由書全文刊登在中選會公告中（見「公投理由書說全面授權立法院」那一則的來源），但我們還沒有逐字核對理由書中關於歐盟的段落，這裡的描述仍是根據環保團體的引述，這是本次查證的限制。`,
     evidence: [
       {
         source: 'ec-taxonomy-cda',
@@ -384,6 +513,62 @@ export const nuclearClaims: SeedClaim[] = [
         source: 'udn-2026-safety-review',
         stance: 'context',
         summary: '核安會已完成核三換照申請與再運轉計畫的程序審查，進入實質審查。',
+      },
+    ],
+  },
+  {
+    slug: 'nuclear-most-dangerous',
+    statement: '核電是最危險的發電方式。',
+    raisedBy: ['civil', 'online'],
+    raisedByNote: '反核常見說法',
+    verdict: 'false',
+    verdictSummary:
+      '如果用「每發一單位電造成多少人死亡」來比較，核電和風力、太陽能同屬最安全的一群，燃煤、燃油高出數百倍，即使把車諾比和福島都算進去也是如此。但這個指標沒有涵蓋核廢料的長期風險，也不能直接代表台灣的地震條件，所以這份資料同樣推不出「核電沒有風險」。',
+    context: `比較發電方式的安全性，常用的指標是「每兆瓦時死亡人數」（deaths per TWh）：把一種發電方式造成的死亡人數，除以它總共發出的電量。用「每單位電量」來算，是因為燃煤發的電比核電多很多，直接比總死亡人數不公平。文中用一個「一年用電 1 TWh 的歐洲小城」來舉例，幫讀者想像這個單位。
+
+死亡人數包括哪些？化石燃料和生質能主要是空氣污染造成的死亡，加上開採、運輸過程的事故；核電包括車諾比、福島等商用核能事故，不含核武；水力包括潰壩事故；風力、太陽能則是安裝、維修時的意外。
+
+這份資料的限制，Our World in Data 自己也寫得很清楚：第一，化石燃料的數字來自污染管制嚴格的歐洲電廠，全球平均可能高出 4 到 9 倍，所以燃煤其實可能更危險。第二，核電、風力、太陽能之間的差距在誤差範圍內，不應該拿來排名誰最安全。第三，核電和水力的數字主要由少數幾次大事故決定，事故死亡人數的估計本身也有爭議（例如車諾比長期死亡人數，不同機構的估計差異很大）。第四，礦業開採的健康影響沒有算進去。
+
+另外，這個指標衡量的是「已經發生的死亡」，核廢料要保存數萬年的風險、核災造成的大規模疏散與土地無法使用、台灣位在地震帶的特殊條件，都不在這個數字裡。這些是討論核電時合理的擔憂，但它們和「核電是最危險的」是不同的主張。`,
+    evidence: [
+      {
+        source: 'owid-safest-energy',
+        stance: 'refutes',
+        summary:
+          '依文中整理的研究數據，每兆瓦時的死亡人數：燃煤 24.62、燃油 18.43、天然氣 2.82、風力 0.04。',
+        quote: 'The key insight is that they are all much, much safer than fossil fuels.',
+        quoteLanguage: 'en',
+        quoteTranslation: '關鍵在於，它們（核能與再生能源）全都比化石燃料安全得多。',
+        locator: 'Nuclear and renewables are far, far safer than fossil fuels 一節',
+      },
+      {
+        source: 'owid-safest-energy',
+        stance: 'refutes',
+        summary:
+          '文中把車諾比與福島事故的死亡人數合計約 2,747 人，對照 1965 至 2021 年全球核電累計發電量約 96,876 TWh。',
+        explanation: `文章正文沒有直接寫出核電的數字，我們用文中提供的兩個數據自己算：2,747 ÷ 96,876 ≈ 0.028，也就是每兆瓦時約 0.03 人，和風力（0.04）同一個等級，大約只有燃煤（24.62）的九百分之一。
+
+讀的時候要注意：這個數字很依賴車諾比和福島的死亡人數怎麼估。文中採用的是聯合國原子輻射效應科學委員會（UNSCEAR）的估計，如果採用更高的長期癌症死亡估計，核電的數字會上升，但仍會遠低於燃煤和燃油。`,
+        locator: '核能段落與註腳',
+      },
+      {
+        source: 'owid-safest-energy',
+        stance: 'context',
+        summary:
+          '作者提醒，核電、太陽能、風力之間的數字差距很小，因為不確定性，三者的範圍很可能互相重疊，不應該拿來爭論誰最安全。',
+        quote:
+          'This comparison is misguided: the uncertainties around these values mean they are likely to overlap.',
+        quoteLanguage: 'en',
+        quoteTranslation: '這種比較是誤導的：這些數值都有不確定性，它們的範圍很可能互相重疊。',
+        locator: 'Nuclear and renewables are far, far safer than fossil fuels 一節',
+      },
+      {
+        source: 'owid-safest-energy',
+        stance: 'context',
+        summary:
+          '作者也說明，化石燃料的死亡率來自污染管制嚴格的歐洲電廠，屬於保守估計，全球燃煤的實際死亡率可能高出 4 到 9 倍；礦業開採的健康影響則沒有計入。',
+        locator: '文末說明與註腳',
       },
     ],
   },

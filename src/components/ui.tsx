@@ -12,9 +12,7 @@ export function VerdictBadge({ verdict }: { verdict: string | null | undefined }
   if (!v) return null
   return (
     // className 裡的 verdict-xxx 對應到 styles.css 裡不同的顏色
-    <span className={`badge verdict-${v.value}`}>
-      <span aria-hidden>{v.icon}</span> {v.label}
-    </span>
+    <span className={`badge verdict-${v.value}`}>{v.label}</span>
   )
 }
 

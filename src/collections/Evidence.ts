@@ -59,11 +59,82 @@ export const Evidence: CollectionConfig = {
     {
       name: 'quote',
       label: '關鍵原文（選填）',
-      type: 'text',
-      maxLength: 60,
+      type: 'textarea',
       admin: {
-        description: '只有在原文措辭很重要時才引用，最多 60 字。',
+        description:
+          '只有在原文措辭很重要時才引用。中文最多 60 字；外文最多 25 個英文字，避免著作權問題。',
       },
+      // 自訂驗證：依照語言用不同的長度標準
+      validate: (
+        value: string | null | undefined,
+        { siblingData }: { siblingData: { quoteLanguage?: string } },
+      ) => {
+        if (!value) return true
+        const lang = siblingData?.quoteLanguage ?? 'zh'
+        if (lang === 'zh' && value.length > 60) return `中文引文最多 60 字，目前 ${value.length} 字`
+        if (lang !== 'zh' && value.trim().split(/\s+/).length > 25) return '外文引文最多 25 個字'
+        return true
+      },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'quoteLanguage',
+          label: '原文語言',
+          type: 'select',
+          defaultValue: 'zh',
+          options: [
+            { value: 'zh', label: '中文' },
+            { value: 'en', label: '英文' },
+            { value: 'ja', label: '日文' },
+            { value: 'ko', label: '韓文' },
+            { value: 'other', label: '其他' },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'quoteTranslation',
+      label: '中文翻譯',
+      type: 'textarea',
+      admin: {
+        description: '外文引文請附上我們的翻譯，讀者可以對照原文檢查翻得對不對。',
+        condition: (_, siblingData) =>
+          Boolean(siblingData?.quote) && siblingData?.quoteLanguage !== 'zh',
+      },
+    },
+    {
+      name: 'explanation',
+      label: '我們的解讀',
+      type: 'textarea',
+      admin: {
+        description:
+          '說明這段資料為什麼能支持或反駁這個說法、要怎麼讀（例如圖表的單位、數字的計算方式、條文的意思）。',
+      },
+    },
+    {
+      name: 'screenshot',
+      label: '截圖（選填）',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description:
+          '只上傳授權允許轉載的圖片，例如 CC BY 授權的 Our World in Data 圖表、政府開放資料、判決書或法規。一般新聞網站的截圖可能侵權，請改用文字摘要。',
+      },
+    },
+    {
+      name: 'screenshotCredit',
+      label: '截圖出處與授權',
+      type: 'text',
+      admin: {
+        description: '例如：Our World in Data，CC BY 4.0。',
+        condition: (_, siblingData) => Boolean(siblingData?.screenshot),
+      },
+      validate: (
+        value: string | null | undefined,
+        { siblingData }: { siblingData: { screenshot?: unknown } },
+      ) => (siblingData?.screenshot && !value?.trim() ? '有上傳截圖時必須寫出處與授權' : true),
     },
     {
       name: 'locator',

@@ -13,25 +13,21 @@ export const VERDICTS = [
   {
     value: 'true',
     label: '屬實',
-    icon: '✅',
     description: '主要內容有可靠證據支持，沒有重大遺漏。',
   },
   {
     value: 'partly-true',
     label: '部分正確',
-    icon: '⚠️',
     description: '有一部分屬實，但缺少重要脈絡、誇大，或混入了不正確的部分。',
   },
   {
     value: 'false',
     label: '錯誤',
-    icon: '❌',
     description: '與可靠證據相矛盾。',
   },
   {
     value: 'unproven',
     label: '尚無定論',
-    icon: '❓',
     description: '目前公開的證據不足以判斷，或事情還在進行中。',
   },
 ] as const
