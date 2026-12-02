@@ -43,7 +43,10 @@ export function Paragraphs({ text }: { text: string | null | undefined }) {
         .map((para) => para.trim())
         .filter(Boolean)
         .map((para, i) => (
-          <p key={i}>{para}</p>
+          // pre-line：保留段落內的單一換行（例如條列 1. 2. 3.），編輯在後台怎麼換行，前台就怎麼顯示
+          <p key={i} className="pre-line">
+            {para}
+          </p>
         ))}
     </>
   )

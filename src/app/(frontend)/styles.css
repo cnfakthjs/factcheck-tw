@@ -111,6 +111,9 @@ h3 {
 .small {
   font-size: 14px;
 }
+.pre-line {
+  white-space: pre-line;
+}
 .breadcrumb {
   font-size: 14px;
   color: var(--muted);
