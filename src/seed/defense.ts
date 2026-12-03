@@ -354,6 +354,30 @@ export const defenseSources: Record<string, SeedSource> = {
     url: 'https://udn.com/news/story/10930/9454291',
     note: '標題為本站依內容整理，非原文標題。',
   },
+  'udn-2026-dio-dispute': {
+    title: '審國防預算提案占七成、遭綠嗆動輒全凍全刪 馬文君：不用都扯政黨',
+    publisher: '聯合新聞網',
+    type: 'news',
+    screenshotPolicy: 'forbidden',
+    url: 'https://udn.com/news/story/10930/9917373',
+    publishedAt: '2026-12-03',
+  },
+  'ltn-2026-day1-result': {
+    title: '國防預算初審 首日凍結 170 億 馬文君提案占逾 7 成',
+    publisher: '自由時報',
+    type: 'news',
+    screenshotPolicy: 'forbidden',
+    url: 'https://news.ltn.com.tw/news/politics/paper/1780808',
+    publishedAt: '2026-12-03',
+  },
+  'shotnews-2026-all-proposals': {
+    title: '國防預算初審 馬文君提刪凍逾 500 億',
+    publisher: '放言 Shotnews',
+    type: 'news',
+    screenshotPolicy: 'forbidden',
+    url: 'https://www.shotnews.tw/news/854532dbc7fb4',
+    publishedAt: '2026-12-03',
+  },
 }
 
 export const defenseClaims: SeedClaim[] = [
@@ -785,6 +809,55 @@ export const defenseClaims: SeedClaim[] = [
         stance: 'context',
         summary:
           '國防部對解約原因的正式說明是廠商未能依契約期限取得輸出許可證明文件，並依約沒收保證金及裁罰違約金。',
+      },
+    ],
+  },
+  {
+    slug: 'defense-budget-cut-99-8-percent',
+    statement: '國防預算被刪了 99.8%。',
+    raisedBy: ['online'],
+    raisedByNote: '2026 年 12 月初網路流傳的說法，源自國防創新小組（DIO）預算的刪凍提案',
+    verdict: 'false',
+    verdictSummary:
+      '99.8% 是「國防創新小組」這一個單位、約 2.5 億元預算的「提案」刪凍比例，不是整個國防預算，也還沒通過。國民黨立委馬文君提案刪除和凍結這幾案幾乎全部的預算，委員會裁示保留、讓國防部繼續溝通。2.5 億元約占 116 年度國防部主管預算 6,919 億元的 0.04%。',
+    context: `「國防創新小組預算被提案刪凍約 99.8%」這句話是對的；把它說成「國防預算被刪了 99.8%」就錯了，錯在兩個地方：
+
+一、範圍：只有國防創新小組（DIO）的幾個案子。DIO 負責把民間的新科技（例如各種無人機）小量買進來測試，再決定要不要大量採購。
+
+二、進度：只是提案，還沒有決定。委員會在 12 月 2、3 日把這幾案「保留」，要等第二輪協商。
+
+數字有兩個版本：12 月 2 日的報導是 5 案、編列約 2.49 億元，提案刪除約 2.445 億元、凍結 400 萬元，只留 50 萬元；12 月 3 日的報導是 6 案、約 2.56 億元，提案刪除約 2.515 億元、凍結 400 萬元。兩種算法的刪凍比例都約 99.8%（只算刪除約 98%）。
+
+那整個國防預算被提案刪凍多少？
+- 馬文君一人提 266 案，擬減列約 50.2 億元、凍結約 458.6 億元，合計約 509 億元，約占國防部主管預算的 7.4%；其中刪除只占約 0.7%。
+- 其他立委也有提案，但很多是針對同一筆預算（例如潛艦國造後續艦約 200 億元，就有兩位立委都提全數凍結），會併案處理，所以不能直接相加。
+- 實際處理結果：第一天處理完陸軍、海軍，凍結 136 案、約 170.6 億元，減列只有 2 案、約 280 萬元，另有 45 案保留。
+
+雙方的立場：馬文君認為這些都是實驗性質的採購，若是成熟產品可以直接買，並表示所有刪凍都有具體理由；民進黨立委王定宇則批評動輒全刪全凍。比較公允的看法是，國防部有責任說明這些測試採購的必要性和成果，提案刪除的一方也應說明刪除後要怎麼驗證新技術。最後結果出來後，我們會更新。`,
+    evidence: [
+      {
+        source: 'newtalk-2026-dio',
+        stance: 'refutes',
+        summary:
+          '國防創新小組其中 5 案編列 2 億 4,900 萬元，馬文君提案刪除 2 億 4,450 萬元、凍結 400 萬元，只保留 50 萬元；主席王義川裁示這 5 案暫時保留，國防部繼續與委員溝通。',
+      },
+      {
+        source: 'udn-2026-dio-dispute',
+        stance: 'context',
+        summary:
+          '報導另以 6 案、約 2 億 5,600 萬元計算，馬文君提案刪除 2 億 5,150 萬元、凍結 400 萬元，召委裁示保留；王定宇批評動輒全刪全凍，馬文君回應所有刪凍都有具體理由。',
+      },
+      {
+        source: 'shotnews-2026-all-proposals',
+        stance: 'context',
+        summary:
+          '國防部主管預算共有 631 件提案，國民黨立委提出 510 案；馬文君一人提 266 案，擬減列約 50.2 億元、凍結約 458.6 億元。',
+      },
+      {
+        source: 'ltn-2026-day1-result',
+        stance: 'refutes',
+        summary:
+          '委員會首日完成通案及陸軍、海軍預算第一輪處理，凍結 136 案、合計約 170.6 億元，減列僅 2 案、約 280 萬元，另有 45 案保留或不處理。',
       },
     ],
   },
