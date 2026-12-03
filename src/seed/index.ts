@@ -3,6 +3,10 @@
  * 執行方式：npm run seed
  *
  * 這個腳本可以重複執行：已經存在的資料（用 slug 或網址判斷）會跳過，不會重複建立。
+ * 例外：
+ *   - 議題的標題、摘要、背景說明，以這裡的檔案為準，每次執行都會更新。
+ *   - 爭議點如果在檔案裡換了議題（例如從「預算刪凍」搬到「國防預算與採購」），
+ *     會把它改掛到新議題；內容和證據不會動。
  * 要新增議題：在 seed 資料夾新增一個檔案（參考 budget.ts），再加進下面的 TOPICS 清單。
  */
 import 'dotenv/config'
@@ -10,6 +14,7 @@ import { getPayload } from 'payload'
 
 import config from '../payload.config'
 import { BUDGET_ACCESSED_AT, budgetClaims, budgetSources, budgetTopic } from './budget'
+import { DEFENSE_ACCESSED_AT, defenseClaims, defenseSources, defenseTopic } from './defense'
 import {
   ACCESSED_AT,
   nuclearClaims,
@@ -42,6 +47,13 @@ const TOPICS: SeedTopic[] = [
     claims: budgetClaims,
     accessedAt: BUDGET_ACCESSED_AT,
     order: 2,
+  },
+  {
+    topic: defenseTopic,
+    sources: defenseSources,
+    claims: defenseClaims,
+    accessedAt: DEFENSE_ACCESSED_AT,
+    order: 3,
   },
 ]
 
@@ -80,13 +92,33 @@ for (const { topic: topicData, sources, claims, accessedAt, order } of TOPICS) {
     where: { slug: { equals: topicData.slug } },
     limit: 1,
   })
-  const topic =
-    foundTopic.docs[0] ??
-    (await payload.create({
+  const existingTopic = foundTopic.docs[0]
+  let topic
+  if (!existingTopic) {
+    topic = await payload.create({
       collection: 'topics',
       data: { ...topicData, status: 'published', order },
-    }))
-  log(foundTopic.docs[0] ? `議題已存在，跳過：${topicData.title}` : `建立議題：${topicData.title}`)
+    })
+    log(`建立議題：${topicData.title}`)
+  } else {
+    // 已存在：只有文字和檔案不同時才更新（不動狀態和排序）
+    const changed =
+      existingTopic.title !== topicData.title ||
+      existingTopic.summary !== topicData.summary ||
+      existingTopic.background !== topicData.background
+    topic = changed
+      ? await payload.update({
+          collection: 'topics',
+          id: existingTopic.id,
+          data: {
+            title: topicData.title,
+            summary: topicData.summary,
+            background: topicData.background,
+          },
+        })
+      : existingTopic
+    log(changed ? `更新議題說明：${topicData.title}` : `議題已存在，沒有變動：${topicData.title}`)
+  }
 
   // 2-2. 來源（用網址判斷是否已存在；不同議題可以共用同一個來源）
   const sourceIds: Record<string, number> = {}
@@ -115,8 +147,21 @@ for (const { topic: topicData, sources, claims, accessedAt, order } of TOPICS) {
       where: { slug: { equals: claim.slug } },
       limit: 1,
     })
-    if (found.docs[0]) {
-      log(`爭議點已存在，跳過：${claim.slug}`)
+    const existingClaim = found.docs[0]
+    if (existingClaim) {
+      // topic 可能是 id，也可能是展開的物件，兩種都處理
+      const currentTopicId =
+        typeof existingClaim.topic === 'object' ? existingClaim.topic?.id : existingClaim.topic
+      if (currentTopicId !== topic.id) {
+        await payload.update({
+          collection: 'claims',
+          id: existingClaim.id,
+          data: { topic: topic.id },
+        })
+        log(`爭議點改掛到「${topicData.title}」：${claim.slug}`)
+      } else {
+        log(`爭議點已存在，跳過：${claim.slug}`)
+      }
       continue
     }
 

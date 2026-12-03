@@ -1,11 +1,11 @@
 /**
  * 「預算刪凍」議題的示範內容（第二個議題）。
  *
+ * 2026/12 拆分：只跟國防有關的爭議點搬到 defense.ts（「國防預算與採購」），
+ * 這裡留下一般預算的爭議：凍結、總預算延宕、不關門條款、立委能不能加預算。
+ *
  * 結構和 nuclear.ts 一樣：sources 是所有來源，claims 是爭議點。
  * 所有來源最後查閱日期：2026/12/03。
- *
- * 注意：116 年度國防預算還在立法院審查中（2026/12 初），
- * 這裡的數字是「委員會第一輪」的結果，三讀後要回來更新。
  */
 import type { SeedClaim, SeedSource } from './nuclear'
 
@@ -15,34 +15,27 @@ export const budgetTopic = {
   title: '預算刪凍',
   slug: 'budget-cuts',
   summary:
-    '立法院刪了什麼、凍了什麼、為什麼？從 1.25 兆國防特別條例、115 年度總預算延宕，到 116 年度國防預算審查，把數字和法條攤開來看。',
+    '立法院刪了什麼、凍了什麼？「凍結」和「刪除」差在哪？總預算沒過，政府會不會停擺？把預算流程、法條和數字攤開來看。國防預算的爭議請見「國防預算與採購」。',
   background: `一、預算是怎麼來的？
 
 中央政府的預算，由行政院編、立法院審。依《預算法》，行政院要在會計年度開始四個月前（也就是每年 8 月底）把總預算案送到立法院；立法院應該在年度開始一個月前（11 月底）審完，總統在 12 月中公布。
 
 立法院審預算有三種常見做法：「減列」是直接刪掉一部分金額；「凍結」是錢先不給用，等行政機關提出報告、立法院同意後才「解凍」；「主決議」則是附帶要求行政機關做某些事，不直接動到金額。立法院只能刪、凍，不能幫行政院加錢，這是憲法第 70 條的規定（見爭議點「立委可以直接加錢」）。
 
+二、總預算以外的預算
+
 除了每年的「總預算」，還有兩種：「特別預算」是遇到國防緊急、重大災變等情況，在總預算之外另外編的，通常要先通過一部特別條例訂出上限；「追加預算」則是年度中途發現錢不夠，再補提的預算。
-
-二、國防預算怎麼編？
-
-國防部內部編預算大約要花一年：先由國防部訂出未來幾年的「財力指導」（預估能分到多少錢），再依作戰需求「建案」，經行政院審核後編進預算案。新增 10 億元以上的建案要先經行政院同意。
-
-116 年度（2027 年）國防部主管的預算是 6,919 億元，加上特別預算、特種基金，再依北約標準算進退輔會退休給付和海巡署，整體國防預算是 1 兆 1,225 億元，首度破兆。國防部主管的錢大致分三塊：軍事投資（買武器、建案）、作業維持（訓練、維修、油料）、人員維持（薪水）。
-
-對美軍購（FMS）的流程比較特別：美方先表示願意賣，台灣編預算，雙方簽「發價書」（LOA），台灣在期限內付首期款，美國政府才會去跟廠商簽生產合約。首期款沒付，可能被延後或被別國排到前面。
 
 三、最近在吵什麼？
 
-1. 國防特別條例：行政院 2025 年 11 月提出 8 年 1.25 兆元的版本，立法院 2026 年 5 月三讀國民黨、民眾黨提出的 7,800 億元版本，只保留已拿到美方發價書的軍購，排除商購和委製案。
-2. 115 年度總預算：2025 年 8 月送進立法院，因民眾黨提出復議等原因，直到 2026 年 4 月才交付委員會審查，8 月 14 日三讀，刪減 480 億元、凍結 348 億元。
-3. 116 年度國防預算：2026 年 12 月 2、3 日立法院外交及國防委員會初審，國民黨立委提出大量刪凍案，主要集中在無人機和裝備維修。
+1. 115 年度總預算：2025 年 8 月送進立法院，因民眾黨提出復議等原因，直到 2026 年 4 月才交付委員會審查，8 月 14 日三讀，刪減 480 億元、凍結 348 億元。
+2. 116 年度總預算：2026 年 8 月送進立法院，目前審查中。
+3. 國防預算和軍購特別條例的刪凍，是目前最受關注的部分，另外整理在「國防預算與採購」議題。
 
-「這些刪凍是在監督把關，還是在阻撓國防」屬於價值判斷，我們不給判定；下面查證的是雙方說法中可以被檢驗的數字和法律效果。`,
+「這些刪凍是在監督把關，還是在阻撓施政」屬於價值判斷，我們不給判定；下面查證的是雙方說法中可以被檢驗的數字和法律效果。`,
 }
 
 export const budgetSources: Record<string, SeedSource> = {
-  // ── 法規與大法官解釋 ──
   'law-budget-act': {
     title: '預算法（全文）',
     publisher: '全國法規資料庫（法務部）',
@@ -67,14 +60,20 @@ export const budgetSources: Record<string, SeedSource> = {
     url: 'https://cons.judicial.gov.tw/download/download.aspx?id=350130',
     publishedAt: '1990-07-27',
   },
-
-  // ── 政府資料 ──
   'ey-116-budget': {
     title: '116 年度中央政府總預算案（行政院會議資料）',
     publisher: '行政院主計總處',
     type: 'government',
     screenshotPolicy: 'allowed',
     url: 'https://www.ey.gov.tw/File/989B5D4CEEF4C715?A=C',
+    publishedAt: '2026-08-20',
+  },
+  'cna-2026-116-budget': {
+    title: '116 年總預算歲出歲入雙破 3.9 兆 國防占 GDP 逾 3%',
+    publisher: '中央社',
+    type: 'news',
+    screenshotPolicy: 'forbidden',
+    url: 'https://cna.com.tw/news/aipl/202608200111.aspx',
     publishedAt: '2026-08-20',
   },
   'mnd-freeze-explainer': {
@@ -94,60 +93,6 @@ export const budgetSources: Record<string, SeedSource> = {
     publishedAt: '2026-07-01',
     note: '立法院預算中心專題研究（115 年 7 月），頁面為摘要目錄。',
   },
-
-  // ── 116 年度預算編列 ──
-  'cna-2026-116-budget': {
-    title: '116 年總預算歲出歲入雙破 3.9 兆 國防占 GDP 逾 3%',
-    publisher: '中央社',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://cna.com.tw/news/aipl/202608200111.aspx',
-    publishedAt: '2026-08-20',
-  },
-  'udn-2026-defense-breakdown': {
-    title: '國防預算破 1.1 兆元佔 GDP 3.93% 還要提追加預算納強弓等 10 項軍購',
-    publisher: '聯合新聞網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://udn.com/news/story/6656/9703467',
-    publishedAt: '2026-08-20',
-  },
-
-  // ── 116 年度國防預算初審（2026/12/2）──
-  'ltn-2026-proposals': {
-    title: '國防預算今起初審 馬文君提 266 案、擬刪凍逾 500 億',
-    publisher: '自由時報',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://news.ltn.com.tw/news/politics/breakingnews/5660580',
-    publishedAt: '2026-12-02',
-  },
-  'ltn-2026-first-round': {
-    title: '國防預算初審》馬文君刪凍鎖定無人機、裝備維保 部分涉軍援機密處理',
-    publisher: '自由時報',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://news.ltn.com.tw/news/politics/breakingnews/5661033',
-    publishedAt: '2026-12-02',
-  },
-  'yam-2026-navy': {
-    title: '國防預算審到海軍 潛艦後續艦凍結 20 億',
-    publisher: '蕃薯藤 yam 新聞（報新聞）',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://n.yam.com/Article/20261202157790',
-    publishedAt: '2026-12-02',
-  },
-  'newtalk-2026-dio': {
-    title: '國防部創新 5 案預算 2.5 億元 馬文君提案幾乎要全刪',
-    publisher: '新頭殼 Newtalk',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://newtalk.tw/news/view/2026-12-02/1074981',
-    publishedAt: '2026-12-02',
-  },
-
-  // ── 凍結 ──
   'udn-2026-115-result': {
     title: '今年總預算遭刪 480 億元、凍結 348 億元 卓榮泰盼立院儘速解凍',
     publisher: '聯合新聞網',
@@ -164,104 +109,6 @@ export const budgetSources: Record<string, SeedSource> = {
     url: 'https://www.mirrormedia.mg/story/20240521READr001',
     publishedAt: '2024-05-21',
   },
-
-  // ── 國防特別條例 ──
-  'newslens-2026-special-act': {
-    title: '7800 億國防特別條例三讀：條文與三方版本差異整理',
-    publisher: '關鍵評論網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://www.thenewslens.com/article/267506',
-    publishedAt: '2026-05-09',
-  },
-  'pts-2026-special-act': {
-    title: '國防特別條例三讀拍板 藍白聯手通過 7800 億上限版本',
-    publisher: '公視新聞網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://news.pts.org.tw/article/807444',
-    publishedAt: '2026-05-08',
-  },
-  'rti-2026-fanyun': {
-    title: '藍白版軍購特別預算腰斬 綠委揭台灣國防痛失四關鍵項目',
-    publisher: '中央廣播電臺',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://www.rti.org.tw/news?uid=3&pid=207376',
-    publishedAt: '2026-05-08',
-    note: '內容主要為民進黨立委范雲的說法，屬於一方立場。',
-  },
-  'wj-2026-supplementary': {
-    title: '台灣史上最高 政院提 6000 億追加預算 遭刪國防預算變身復活',
-    publisher: '世界日報',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://www.worldjournal.com/wj/story/121218/9734028',
-  },
-  'wantrich-2026-drones': {
-    title: '115 年度總預算三讀：無人載具預算放行、三項公投案通過',
-    publisher: '中時新聞網（旺得富）',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://wantrich.chinatimes.com/news/20260815900061-420501',
-    publishedAt: '2026-08-15',
-  },
-  'pts-2026-drones-kmt': {
-    title: '國防特別條例刪無人機預算 藍委：國產機種抗干擾能力弱',
-    publisher: '公視新聞網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://news.pts.org.tw/article/808092',
-  },
-  'udn-2026-drones-annual': {
-    title: '無人機採購 藍白堅持回歸年度預算',
-    publisher: '聯合新聞網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://udn.com/news/story/6656/9586693',
-    note: '內容包含國民黨立委馬文君的說法。',
-  },
-
-  // ── 軍購延宕 ──
-  'udn-mnd-delays': {
-    title: '國軍 5 大採購案延宕 藍委：如何補強戰力',
-    publisher: '聯合新聞網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://udn.com/news/story/10930/9113103',
-    note: '報導引述國防部送立法院的書面報告。',
-  },
-  'pts-2026-radar': {
-    title: '川習會後第 2 批軍購可能生變？顧立雄：未接獲美方改變通知',
-    publisher: '公視新聞網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://news.pts.org.tw/article/809957',
-  },
-  'nownews-2026-stinger': {
-    title: '馬文君、顧立雄激辯軍購延宕',
-    publisher: 'NOWnews',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://www.nownews.com/news/6837878',
-  },
-  'udn-2026-loa-budget': {
-    title: '軍購案先編預算再簽發價書 顧立雄：歷來如此',
-    publisher: '聯合新聞網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://udn.com/news/story/10930/9512648',
-  },
-  'cna-2026-himars': {
-    title: '國防部：海馬士軍購首期款 5/31 到期 未給付將遭撤案',
-    publisher: '中央社',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://www.cna.com.tw/news/aipl/202605060144.aspx',
-    publishedAt: '2026-05-06',
-  },
-
-  // ── 115 年度總預算延宕 ──
   'newslens-2026-351-days': {
     title: '115 年度總預算歷經 351 日三讀：刪減率 1.69% 與時程爭議',
     publisher: '關鍵評論網',
@@ -298,25 +145,6 @@ export const budgetSources: Record<string, SeedSource> = {
     screenshotPolicy: 'forbidden',
     url: 'https://udn.com/news/story/7238/9411158',
   },
-
-  // ── 違約金 ──
-  'taiwannews-2026-rdx': {
-    title: 'RDX 炸藥採購案解約 國防部沒收保證金並裁罰違約金合計 8398 萬',
-    publisher: '台灣英文新聞（中文版）',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://www.taiwannews.com.tw/zh/news/6405656',
-  },
-  'udn-2026-rdx-ma': {
-    title: '「中國施壓」說法挨轟沒證據 馬文君槓國防部：匿名放話救不了標案',
-    publisher: '聯合新聞網',
-    type: 'news',
-    screenshotPolicy: 'forbidden',
-    url: 'https://udn.com/news/story/10930/9646286',
-    note: '內容主要為國民黨立委馬文君的說法，屬於一方立場。',
-  },
-
-  // ── 立法院能不能加預算 ──
   'line-2026-art70-opinion': {
     title: '評論：以法律案包裝預算案，是否架空憲法第 70 條？',
     publisher: 'LINE TODAY（評論文章）',
@@ -328,50 +156,6 @@ export const budgetSources: Record<string, SeedSource> = {
 }
 
 export const budgetClaims: SeedClaim[] = [
-  {
-    slug: 'defense-budget-116-cut-50-billion',
-    statement: '藍白把明年度（116 年度）的國防預算砍了 500 多億。',
-    raisedBy: ['online'],
-    raisedByNote: '網路常見說法：把新聞標題的「擬刪凍逾 500 億」讀成「已經砍掉 500 億」',
-    verdict: 'false',
-    verdictSummary:
-      '「500 多億」是國民黨立委馬文君一個人的「提案」金額，而且其中約 459 億是凍結、只有約 50 億是刪除。提案不等於通過：委員會第一輪處理完陸軍和海軍時，大部分案子是凍結或保留，刪除只有 2 案。最後刪凍多少，要等委員會審完和三讀才知道。',
-    context: `這個說法把三件不同的事混在一起了：
-
-第一，「提案」和「通過」不一樣。立委可以提出任何刪凍案，但要經過委員會討論、表決，很多會在協商後被撤回、改成凍結或保留。
-
-第二，「凍結」和「刪除」不一樣。凍結的錢還在，只是要先滿足解凍條件（例如向立法院報告）才能用；刪除才是真的沒了（見爭議點「凍結就等於刪除」）。
-
-第三，審查還沒結束。2026 年 12 月 2 日第一天處理完陸軍和海軍，3 日繼續，另外還有機密預算要開機密會議處理。
-
-不過要公平地說，國民黨的刪凍提案數量確實很多：國防部主管預算共 631 件提案，其中 510 件是國民黨立委提的，針對無人機、反無人機系統和無人載具的提案就有 23 案。提案集中在無人機相關項目也是事實。等三讀後，我們會更新實際刪凍的金額。`,
-    evidence: [
-      {
-        source: 'ltn-2026-proposals',
-        stance: 'context',
-        summary:
-          '依國防部預算提案彙整表，國防部主管預算共 631 件提案，國民黨立委提出 510 案；馬文君一人提 266 案，提案減列約 50.2 億元、凍結約 458.6 億元。',
-      },
-      {
-        source: 'ltn-2026-first-round',
-        stance: 'refutes',
-        summary:
-          '12 月 2 日完成陸軍、海軍第一輪處理後，合計 79 案凍結、2 案減列、45 案暫時保留；部分涉及對美軍援的維保案移到機密會議處理。',
-      },
-      {
-        source: 'ltn-2026-first-round',
-        stance: 'context',
-        summary:
-          '馬文君針對無人機、反無人機系統及無人載具提出 23 案，擬減列約 20.6 億元、凍結約 142.5 億元；當天處理結果為 12 案凍結、10 案保留、1 案照列。',
-      },
-      {
-        source: 'yam-2026-navy',
-        stance: 'context',
-        summary:
-          '海軍部分：潛艦國造後續艦凍結 20 億元、魚叉飛彈海岸防衛系統凍結 10 億元、輕型巡防艦原型艦凍結 3 億元；委員會隔天繼續審查。',
-      },
-    ],
-  },
   {
     slug: 'freeze-equals-cut',
     statement: '預算被「凍結」，就等於被刪掉了。',
@@ -405,120 +189,6 @@ export const budgetClaims: SeedClaim[] = [
         stance: 'supports',
         summary:
           '115 年度總預算刪減 480 億元、凍結 348 億元。主計總處提醒年度只剩不到 4 個月，部分凍結經費要專案報告才能解凍，若未能及時排定，恐無法動支，形同實質刪減。',
-      },
-    ],
-  },
-  {
-    slug: 'special-act-cut-4700-billion',
-    statement: '藍白把國防特別條例從 1.25 兆砍到 7,800 億，砍掉的 4,700 億讓無人機等項目都沒了。',
-    raisedBy: ['dpp', 'government'],
-    raisedByNote: '民進黨立委范雲、行政院，2026 年 5 月三讀後',
-    verdict: 'partly-true',
-    verdictSummary:
-      '特別條例的上限確實從 1.25 兆降到 7,800 億，差了 4,700 億，商購和委製案（包括大量無人機）被排除在特別條例之外，這部分正確。但「都沒了」說得太滿：行政院後來把其中約 1,407 億元放進追加預算、另提 2,100 億元的無人載具特別條例（尚未通過），115 年度總預算也通過了分年共 634 億元的無人載具相關預算（以經濟部主導的產業計畫為主，不是國軍的大量採購）。',
-    context: `這件事的核心爭議不是「要不要買」，而是「用什麼方式編」。
-
-行政院的版本是 8 年 1.25 兆元的特別條例，把對美軍購、商購、委製（委託國內廠商製造，例如大量無人機）都放在一起。國民黨和民眾黨的版本只保留已經拿到美方發價書的軍購，上限 7,800 億元，並主張無人機等項目應該回到「年度預算」，讓立法院每年審查。
-
-雙方的理由：
-
-在野黨認為，特別條例一次授權 8 年，立法院逐年監督的空間變小；國產無人機的抗干擾能力仍待驗證，應該逐步發展；而且經濟部已經有另一個無人載具產業計畫，有重複編列的疑慮。
-
-行政院和國防部認為，8 年的特別條例才能完整規劃，也比較不會排擠年度預算裡的其他支出；把無人機從特別條例拿掉，會影響國內廠商預先準備產線，以及台灣在國際無人機供應鏈中的角色。
-
-所以「被砍掉 4,700 億」是事實；但這些項目後來有一部分改用其他預算方式重新提出，最終能不能通過，還要看立法院怎麼審追加預算和無人載具條例。`,
-    evidence: [
-      {
-        source: 'newslens-2026-special-act',
-        stance: 'supports',
-        summary:
-          '三讀版本上限 7,800 億元，只限採購已獲美方發價書的項目，排除委製、商購等 12 案、共約 3,500 億元預算，等於把行政院 1.25 兆版本打約 62 折。',
-      },
-      {
-        source: 'pts-2026-special-act',
-        stance: 'supports',
-        summary:
-          '國防部回應，三讀版本完全排除商購及委製案項，將影響國防建軍規劃的完整性、造成戰力缺口。',
-      },
-      {
-        source: 'rti-2026-fanyun',
-        stance: 'supports',
-        summary:
-          '范雲認為被砍掉的 4,700 億元讓台灣失去四大項目：台美共同研發、無人載具及反制系統、AI 輔助與戰術網路、國防自主的軍備產能擴建。',
-      },
-      {
-        source: 'wj-2026-supplementary',
-        stance: 'refutes',
-        summary:
-          '行政院隨後提出追加預算，把中層反戰術彈道飛彈系統、濱海監偵型無人機、急缺彈藥補充等原本被排除的項目，共約 1,407 億元重新納入。國民黨立委質疑這是把被刪的預算又加回來。',
-      },
-      {
-        source: 'udn-2026-defense-breakdown',
-        stance: 'context',
-        summary:
-          '國防部主計局說明，原本 23 案中有 10 案納入三讀的特別條例、3 案納入另提的無人載具特別條例，其餘包括國產強弓飛彈等 10 案改列追加預算。',
-      },
-      {
-        source: 'wantrich-2026-drones',
-        stance: 'refutes',
-        summary:
-          '115 年度總預算三讀時，國民黨團放行原本要全砍的 442 億元無人載具預算，連同各部會的 192 億元無人機採購預算，分年共編列 634 億元。',
-      },
-      {
-        source: 'pts-2026-drones-kmt',
-        stance: 'context',
-        summary: '國民黨立委馬文君認為國產無人機抗干擾能力弱，應該放在年度預算中逐步發展。',
-      },
-      {
-        source: 'udn-2026-drones-annual',
-        stance: 'context',
-        summary:
-          '國民黨和民眾黨主張無人載具應回歸年度預算、接受立法院逐年審查；馬文君並指出經濟部已有 442 億元的無人載具產業計畫，國營事業也有重複編列的疑慮。',
-      },
-    ],
-  },
-  {
-    slug: 'arms-purchases-delayed',
-    statement: '國防部的軍購一直延宕，編了預算也拿不到武器。',
-    raisedBy: ['kmt'],
-    raisedByNote: '國民黨立委質詢時的常見論點',
-    verdict: 'partly-true',
-    verdictSummary:
-      '確實有重大軍購延宕，例如 F-16 Block 70 戰機延後交機、部分雷達和刺針飛彈遲遲沒有進展。但依國防部的書面報告，對美軍購多數進度正常，也有提前或準時交貨的案子。「一直延宕、拿不到」把部分案例說成了全部。',
-    context: `軍購延宕是真實存在的問題，而且有些金額很大。F-16 Block 70 戰機案總額約 2,472 億元，因為美國生產線搬遷、供應鏈中斷而延後。另外，已簽發價書的雷達案，美方遲遲沒有和製造商簽約。
-
-但同一份報告也顯示，多數軍購案進度正常，海馬士多管火箭還超前。國防部長也舉 M1A2T 戰車為例，說明有些案子已經交貨。
-
-延宕的原因很多不在台灣這一方：美國軍工產能吃緊、要排隊。這也是為什麼雙方對「預算要不要先編」有不同看法：國民黨主張拿到發價書再編，避免編了錢卻沒東西；國防部則認為依計畫預算制度，美方表達供售意願後就該編預算，等發價書下來時間會太趕。這部分屬於政策選擇，我們不給判定。`,
-    evidence: [
-      {
-        source: 'udn-mnd-delays',
-        stance: 'context',
-        summary:
-          '國防部書面報告指出，對美軍購 25 個專案中 21 項進度正常，海馬士多管火箭超前；延宕 3 案，包括總額約 2,472 億元的 F-16 Block 70 戰機，原因是生產線搬遷重啟和供應鏈中斷。',
-      },
-      {
-        source: 'pts-2026-radar',
-        stance: 'supports',
-        summary:
-          '在野立委質疑多項已簽約軍購進度延宕，例如前年已簽發價書的空軍 TPS-77、TPS-78 雷達，美國至今未與製造商簽約；國防部回應尚未議約、也還沒付錢。',
-      },
-      {
-        source: 'nownews-2026-stinger',
-        stance: 'supports',
-        summary: '馬文君質詢指出，刺針飛彈已連續編了兩年預算，但發價書一直沒有來。',
-      },
-      {
-        source: 'nownews-2026-stinger',
-        stance: 'refutes',
-        summary:
-          '國防部長顧立雄回應，特別條例中的案子有延宕的，也有提前或準時交貨的，並舉 M1A2T 戰車已交貨為例。',
-      },
-      {
-        source: 'udn-2026-loa-budget',
-        stance: 'context',
-        summary:
-          '國防部長表示，依計畫預算制度，美方表達供售意願後就應該編列預算；若等發價書出來才編預算，與制度不合，而且這是歷來的做法。',
       },
     ],
   },
@@ -626,71 +296,6 @@ export const budgetClaims: SeedClaim[] = [
         stance: 'supports',
         summary:
           '立法院預算中心指出，總預算未在法定期限內完成審議已成常態，各機關因有補救機制仍能正常運作，但新興資本支出及新增計畫仍受影響；115 年度其中 718 億元經立法院同意先行動支。',
-      },
-    ],
-  },
-  {
-    slug: 'mnd-fined-84-million',
-    statement: '國防部採購炸藥出包，被罰了 8,000 多萬。',
-    raisedBy: ['online'],
-    raisedByNote: '網路對 RDX 炸藥採購案的常見誤解',
-    verdict: 'false',
-    verdictSummary:
-      '方向剛好相反：8,398 萬元是國防部對「得標廠商」的罰款，不是國防部被罰。廠商福麥國際沒能在期限內取得出口國的輸出許可，國防部依合約解約，沒收履約保證金約 4,123 萬元，再加上逾期違約金約 4,275 萬元。',
-    context: `「違約金」是寫在採購合約裡的條款：廠商沒照合約時間交貨，就要按天付錢給買方。所以在政府採購裡，違約金通常是政府收的錢，不是政府付的錢。
-
-這個案子真正的爭議在別處：一家原本經營室內裝修的公司，為什麼能標到軍用炸藥？國防部說明，因為國內沒有 RDX 的生產能力，所以用公開招標、「內購外貨」的方式，投標資格只要求合法登記、有國際貿易營業項目和納稅證明，目的是擴大商源。國民黨立委馬文君則質疑，國防部既然認定廠商有履約能力，為什麼沒有先確認最關鍵的出口許可。
-
-國防部後續表示，將透過追加或年度預算擴充軍備局的產線，改由國軍自己生產。`,
-    evidence: [
-      {
-        source: 'taiwannews-2026-rdx',
-        stance: 'refutes',
-        summary:
-          '得標廠商福麥國際未能在決標後 180 天內取得外國政府的輸出許可，國防部依約解約，沒收履約保證金 4,123 萬元，並裁罰逾期違約金 4,275 萬元，合計 8,398 萬元；廠商也將被刊登為政府採購不良廠商。',
-      },
-      {
-        source: 'taiwannews-2026-rdx',
-        stance: 'context',
-        summary:
-          '國防部說明，RDX 等火藥原料國內沒有生產能力，因此以公開招標、內購外貨方式採購，投標資格只要求合法設立登記、有國際貿易營業項目及納稅證明，以擴大商源。',
-      },
-      {
-        source: 'udn-2026-rdx-ma',
-        stance: 'context',
-        summary:
-          '馬文君質疑，國防部決標時既然認定廠商符合資格並具履約能力，為何沒有事先確認最關鍵的產地國輸出許可。',
-      },
-    ],
-  },
-  {
-    slug: 'rdx-failed-due-to-legislator-leak',
-    statement: 'RDX 炸藥採購失敗，是因為立委在質詢時洩漏了供貨來源，讓中國介入施壓。',
-    raisedBy: ['other'],
-    raisedByNote: '部分媒體引述匿名軍方人士',
-    verdict: 'unproven',
-    verdictSummary:
-      '這個說法目前只來自匿名人士，沒有公開的證據證明中國有介入、也沒有證據證明和立委質詢有因果關係。被點名的馬文君指出時間順序：決標在 2025 年 12 月 2 日，她的質詢在 12 月 11 日。在有具體證據之前，無法證實，也無法完全排除。',
-    context: `我們把這個說法也列進來，是為了說明：查核標準要一致。前一則是查證「網路對國防部的誤解」，這一則是查證「對國民黨立委的指控」，兩者都用同一個標準：有沒有可以公開檢驗的證據。
-
-目前的狀況是：
-- 指控來源是「匿名軍方人士」，沒有具名、沒有文件。
-- 國防部官方說明廠商違約的原因是「未能取得輸出許可」，沒有正式表示是因為立委質詢。
-- 被點名的立委提出時間順序反駁，並要求國防部拿出具體證據。
-
-時間順序本身也不能完全排除這個說法（質詢在取得許可的期限內），但要證明「洩漏」和「施壓」都需要更多證據。如果之後有官方調查或具名證據出現，我們會更新。`,
-    evidence: [
-      {
-        source: 'udn-2026-rdx-ma',
-        stance: 'refutes',
-        summary:
-          '馬文君反駁部分媒體引述匿名軍方人士的說法，表示 RDX 採購案於 2025 年 12 月 2 日決標，她在 12 月 11 日才質詢，認為說法沒有證據、時間順序不合理，並要求國防部提出具體證據。',
-      },
-      {
-        source: 'taiwannews-2026-rdx',
-        stance: 'context',
-        summary:
-          '國防部對解約原因的正式說明是廠商未能依契約期限取得輸出許可證明文件，並依約沒收保證金及裁罰違約金。',
       },
     ],
   },
