@@ -14,6 +14,7 @@ import { getPayload } from 'payload'
 
 import config from '../payload.config'
 import { BUDGET_ACCESSED_AT, budgetClaims, budgetSources, budgetTopic } from './budget'
+import { applyUpdates } from './updates'
 import { DEFENSE_ACCESSED_AT, defenseClaims, defenseSources, defenseTopic } from './defense'
 import {
   ACCESSED_AT,
@@ -181,6 +182,9 @@ for (const { topic: topicData, sources, claims, accessedAt, order } of TOPICS) {
     log(`建立爭議點：${claim.slug}（${evidence.length} 筆證據）`)
   }
 }
+
+// ── 3. 已發布爭議點的後續更新（見 updates.ts）──────────────
+await applyUpdates(payload, log)
 
 log('完成！')
 process.exit(0)
