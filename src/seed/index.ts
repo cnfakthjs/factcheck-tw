@@ -15,6 +15,12 @@ import { getPayload } from 'payload'
 import config from '../payload.config'
 import { BUDGET_ACCESSED_AT, budgetClaims, budgetSources, budgetTopic } from './budget'
 import { applyUpdates } from './updates'
+import {
+  JUDICIARY_ACCESSED_AT,
+  judiciaryClaims,
+  judiciarySources,
+  judiciaryTopic,
+} from './judiciary'
 import { DEFENSE_ACCESSED_AT, defenseClaims, defenseSources, defenseTopic } from './defense'
 import {
   ACCESSED_AT,
@@ -55,6 +61,13 @@ const TOPICS: SeedTopic[] = [
     claims: defenseClaims,
     accessedAt: DEFENSE_ACCESSED_AT,
     order: 3,
+  },
+  {
+    topic: judiciaryTopic,
+    sources: judiciarySources,
+    claims: judiciaryClaims,
+    accessedAt: JUDICIARY_ACCESSED_AT,
+    order: 4,
   },
 ]
 
