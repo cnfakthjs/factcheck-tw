@@ -176,15 +176,18 @@ export default async function ClaimPage({ params }: Props) {
       </section>
 
       <section>
-        <h2>更正紀錄</h2>
+        <h2>更正與更新紀錄</h2>
         {corrections.length === 0 ? (
-          <p className="muted">這個爭議點發布後，查證結果沒有修改過。</p>
+          <p className="muted">這個爭議點發布後沒有修改過。</p>
         ) : (
           <ul className="corrections">
             {corrections.map((c) => (
               <li key={c.id}>
-                <strong>{formatDate(c.createdAt)}</strong>：{labelOf(VERDICTS, c.previousVerdict)} →{' '}
-                {labelOf(VERDICTS, c.newVerdict)}。{c.note}
+                <strong>{formatDate(c.createdAt)}</strong>：
+                {c.previousVerdict === c.newVerdict
+                  ? `內容更新（查證結果維持「${labelOf(VERDICTS, c.newVerdict)}」）`
+                  : `${labelOf(VERDICTS, c.previousVerdict)} → ${labelOf(VERDICTS, c.newVerdict)}`}
+                。{c.note}
               </li>
             ))}
           </ul>

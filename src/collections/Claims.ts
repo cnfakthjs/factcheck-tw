@@ -47,7 +47,13 @@ const requireChangeNote: CollectionBeforeChangeHook = ({ data, originalDoc, oper
  * 然後把「修改原因」欄位清空，留給下一次修改使用。
  */
 const logCorrection: CollectionAfterChangeHook = async ({ doc, previousDoc, operation, req }) => {
-  if (operation !== 'update' || !isPublicVerdictChange(previousDoc, doc)) return doc
+  if (operation !== 'update') return doc
+  // 兩種情況要留紀錄：
+  // 1. 已發布的爭議點換了查證結果（更正）
+  // 2. 查證結果沒變，但編輯填了「修改原因」（內容更新，例如補上最新數字）
+  const isContentUpdate =
+    previousDoc?.status === 'published' && doc.status === 'published' && !!doc.changeNote?.trim()
+  if (!isPublicVerdictChange(previousDoc, doc) && !isContentUpdate) return doc
 
   await req.payload.create({
     collection: 'corrections',

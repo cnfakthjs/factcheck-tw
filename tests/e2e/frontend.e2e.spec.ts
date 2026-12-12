@@ -13,5 +13,5 @@ test('首頁可以進到核電議題，再進到爭議點', async ({ page }) => 
 
   await page.getByText('核三重啟公投有超過七成同意', { exact: false }).first().click()
   await expect(page.getByRole('heading', { name: '證據' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '更正紀錄' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '更正與更新紀錄' })).toBeVisible()
 })

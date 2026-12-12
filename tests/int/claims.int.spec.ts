@@ -78,6 +78,31 @@ describe('爭議點的更正紀錄', () => {
     expect(claim.changeNote).toBeFalsy()
   })
 
+  it('結果沒變但有寫修改原因，會留下一筆「內容更新」紀錄', async () => {
+    await payload.update({
+      collection: 'claims',
+      id: claimId,
+      data: { verdictSummary: '補上最新數字', changeNote: '委員會審完，補上結果' },
+    })
+    const corrections = await payload.find({
+      collection: 'corrections',
+      where: { claim: { equals: claimId } },
+      sort: 'createdAt',
+    })
+    expect(corrections.totalDocs).toBe(2)
+    const latest = corrections.docs[1]
+    expect(latest.previousVerdict).toBe(latest.newVerdict) // 結果沒變 → 內容更新
+    expect(latest.note).toBe('委員會審完，補上結果')
+
+    // 沒寫原因的一般小修改（例如改錯字）不會產生紀錄
+    await payload.update({ collection: 'claims', id: claimId, data: { verdictSummary: '改錯字' } })
+    const after = await payload.find({
+      collection: 'corrections',
+      where: { claim: { equals: claimId } },
+    })
+    expect(after.totalDocs).toBe(2)
+  })
+
   it('沒登入的讀者看不到草稿', async () => {
     const draft = await payload.update({
       collection: 'claims',
