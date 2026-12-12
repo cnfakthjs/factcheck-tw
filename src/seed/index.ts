@@ -22,6 +22,7 @@ import {
   judiciaryTopic,
 } from './judiciary'
 import { DEFENSE_ACCESSED_AT, defenseClaims, defenseSources, defenseTopic } from './defense'
+import { MIGRANTS_ACCESSED_AT, migrantsClaims, migrantsSources, migrantsTopic } from './migrants'
 import {
   ACCESSED_AT,
   nuclearClaims,
@@ -68,6 +69,13 @@ const TOPICS: SeedTopic[] = [
     claims: judiciaryClaims,
     accessedAt: JUDICIARY_ACCESSED_AT,
     order: 4,
+  },
+  {
+    topic: migrantsTopic,
+    sources: migrantsSources,
+    claims: migrantsClaims,
+    accessedAt: MIGRANTS_ACCESSED_AT,
+    order: 5,
   },
 ]
 
